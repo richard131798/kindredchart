@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title={`Refund Policy — ${SITE.name}`} description={`14-day refund policy for ${SITE.name} digital blueprints and private coaching.`}>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 space-y-6">
+    <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#D4AF6A]">Refund Policy · Effective {SITE.year}</div>
+    <h1 class="font-editorial text-3xl sm:text-4xl text-[#F4F1EA]">Clear 14-Day Digital &amp; Coaching Refund Terms</h1>
+    <div class="kc-card rounded-2xl p-6 sm:p-8 space-y-4 text-sm leading-relaxed text-[#D6D2C7]">
+      <p>
+        <strong>Digital Blueprints ($19.99 / $29.98 — One-Time, Non-Recurring):</strong> Blueprint orders never auto-renew. If you experience a technical delivery defect, duplicate charge, or inability to unlock or export your 20-page PDF, request a refund within <strong>14 calendar days</strong> of purchase. Approved refunds are processed back to your original payment method within <strong>3–5 business days</strong>.
+      </p>
+      <p>
+        <strong>Private Coaching Packages ($199–$799):</strong> Unused coaching packages may be canceled for a 100% refund prior to delivery of your first personalized chart audit or coaching review. Once bespoke 1-on-1 review work has begun, fees cover dedicated senior coach time and completed deliverables are non-refundable.
+      </p>
+      <p>
+        <strong>How to Request Support:</strong> Email <a href={`mailto:${SITE.email}`} class="text-[#D4AF6A] hover:underline">{SITE.email}</a> with your purchase email or Report Code (<code>#BXXXX</code>). We respond within 1 business day.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

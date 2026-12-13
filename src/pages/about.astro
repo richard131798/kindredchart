@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title={`About — ${SITE.name}`} description={`About ${SITE.name}: deterministic Eastern BaZi Four Pillars synastry and relationship coaching.`}>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 space-y-6">
+    <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#D4AF6A]">About {SITE.name}</div>
+    <h1 class="font-editorial text-3xl sm:text-4xl text-[#F4F1EA]">Classical Eastern Four Pillars, Built for Modern Relationships</h1>
+    <div class="kc-card rounded-2xl p-6 space-y-4 text-sm leading-relaxed text-[#D6D2C7]">
+      <p>
+        {SITE.name} combines deterministic solar-term Four Pillars (BaZi) astronomy with modern attachment and communication frameworks. Every chart is calculated accurately in code—never guessed—before generating your relationship blueprint and timing calendar.
+      </p>
+      <p>
+        Our platform offers instant browser-based compatibility tools, a 20-page digital blueprint with print-ready PDF export, a companion mobile app experience, and private 1-on-1 relationship coaching for users navigating pivotal transition windows.
+      </p>
+      <p class="text-xs text-[#9AA3B5] border-t border-[#242B3A] pt-4">
+        <strong>Cultural &amp; Educational Scope:</strong> All charts, blueprints, and coaching sessions are provided strictly for cultural exploration, personal self-reflection, and relationship communication education. They do not constitute medical, psychological, legal, or financial advice.
+      </p>
+      <p class="text-xs text-[#9AA3B5]">
+        Support &amp; Advisory Inquiries: <a href={`mailto:${SITE.email}`} class="text-[#D4AF6A] hover:underline">{SITE.email}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title={`Privacy Policy — ${SITE.name}`} description={`Privacy policy, data retention periods, third-party disclosures, and GDPR/CCPA rights for ${SITE.name}.`}>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 space-y-6">
+    <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#D4AF6A]">Privacy Policy · Effective {SITE.year}</div>
+    <h1 class="font-editorial text-3xl sm:text-4xl text-[#F4F1EA]">Privacy Policy &amp; Data Protection</h1>
+    <div class="kc-card rounded-2xl p-6 sm:p-8 space-y-6 text-sm leading-relaxed text-[#D6D2C7]">
+      <div class="space-y-2">
+        <h2 class="font-editorial text-xl text-[#F4F1EA]">1. Scope of Data Collection &amp; Purposes of Use</h2>
+        <p>
+          <strong>Browser-Side Chart Data:</strong> Free Four Pillars synastry calculations run locally in your browser. Birth dates, optional birth times, and relationship stage selections are stored only in your browser’s <code>localStorage</code> unless you explicitly request an email backup link, unlock a paid blueprint, or submit a coaching inquiry.
+        </p>
+        <p>
+          <strong>Order &amp; Communication Data:</strong> When you purchase a blueprint or request a draft email backup, we process your email address, order reference, and unlock code solely to deliver your digital access, prevent abuse, and provide customer support. We never sell personal birth details or relationship notes to data brokers.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-editorial text-xl text-[#F4F1EA]">2. Data Storage &amp; Retention Periods</h2>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs text-[#D6D2C7]">
+          <li><strong>Local Browser Storage:</strong> Saved charts remain on your device until you clear site storage.</li>
+          <li><strong>Order &amp; Tax Reconciliation Records (Cloudflare D1):</strong> Retained for up to 7 years to satisfy accounting, tax, and dispute-resolution obligations.</li>
+          <li><strong>Aggregated First-Party Telemetry &amp; Security Logs:</strong> Retained for up to 180 days to prevent bot abuse and measure funnel reliability.</li>
+          <li><strong>Google Analytics (GA4):</strong> Event-level analytics retained for 14 months.</li>
+          <li><strong>Microsoft Clarity Session Diagnostics:</strong> Interaction diagnostics retained for 30 days (sensitive text inputs are masked).</li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-editorial text-xl text-[#F4F1EA]">3. Disclosure of Third-Party Sharing &amp; Service Providers</h2>
+        <p>
+          We share limited technical or transactional data strictly with core infrastructure and compliance partners required to operate {SITE.name}:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs text-[#D6D2C7]">
+          <li><strong>Cloudflare (Workers, Pages, D1, Email Routing):</strong> Global edge hosting, DDoS protection, and database storage.</li>
+          <li><strong>Payment Processors (Creem / Payhip / Waffo Pancake / Stripe):</strong> Secure PCI-compliant payment processing and tax/VAT collection; we never store full card numbers.</li>
+          <li><strong>Resend:</strong> Pure transactional delivery of unlock codes, receipts, and user-requested chart backup links.</li>
+          <li><strong>Google Analytics (GA4) &amp; Microsoft Clarity:</strong> Loaded selectively to measure page performance, navigation friction, and conversion health.</li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-editorial text-xl text-[#F4F1EA]">4. Your Data Rights (GDPR / CCPA) &amp; How to Exercise Them</h2>
+        <p>
+          Depending on your jurisdiction (including the EEA, UK, and California), you have the right to request access to the personal data we hold about you, request correction or deletion of your records, obtain a portable copy of your order/support records, or opt out of optional analytics cookies via browser controls or Global Privacy Control (GPC).
+        </p>
+        <p>
+          To exercise any right, email <a href={`mailto:${SITE.email}`} class="text-[#D4AF6A] hover:underline">{SITE.email}</a> with the subject line <code>Privacy Request</code>. We verify identity via your purchase email and fulfill verified requests within 14–30 calendar days.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

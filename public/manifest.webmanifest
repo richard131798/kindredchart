@@ -1,0 +1,19 @@
+{
+  "name": "Kindred Chart — Eastern BaZi & Relationship Blueprint",
+  "short_name": "Kindred Chart",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "orientation": "portrait",
+  "description": "Deterministic Eastern Four Pillars synastry, daily relational clarity, and private relationship coaching.",
+  "icons": [
+    {
+      "src": "/icon-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

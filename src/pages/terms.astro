@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title={`Terms of Service — ${SITE.name}`} description={`Terms of Service, liability limits, conduct rules, and refund terms for ${SITE.name}.`}>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 space-y-6">
+    <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#D4AF6A]">Terms of Service · Effective {SITE.year}</div>
+    <h1 class="font-editorial text-3xl sm:text-4xl text-[#F4F1EA]">Terms of Service &amp; Cultural Advisory Notice</h1>
+    <div class="kc-card rounded-2xl p-6 sm:p-8 space-y-6 text-sm leading-relaxed text-[#D6D2C7]">
+      <p>
+        By accessing {SITE.name} (<code>{SITE.domain}</code>), purchasing a digital Relationship &amp; Timing Blueprint, or booking private relationship coaching, you confirm that you are at least 18 years old and agree to the binding terms below.
+      </p>
+
+      <div class="space-y-2">
+        <h2 class="font-editorial text-xl text-[#F4F1EA]">1. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p>
+          All Eastern Four Pillars (BaZi) charts, 20-page PDF blueprints, calendar alerts, and coaching communications are provided strictly on an “as is” and “as available” basis for cultural exploration, personal self-reflection, and relationship communication education. They do not constitute licensed medical, psychological, psychiatric, legal, or financial advice, and we make no warranty or guarantee regarding specific romantic reconciliations, marriage outcomes, or life events.
+        </p>
+        <p>
+          To the maximum extent permitted by applicable law, {SITE.name} and its operators disclaim all implied warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall our aggregate liability for any claim arising out of or relating to the service exceed the total fees actually paid by you for the specific order giving rise to the claim during the 30 days preceding the claim.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-editorial text-xl text-[#F4F1EA]">2. User Conduct, Breach &amp; Access Handling</h2>
+        <p>
+          You agree not to scrape, automate bulk queries against our APIs, redistribute or resell paid blueprints commercially, submit abusive or unlawful content to our coaching desk, or initiate fraudulent payment disputes after receiving digital deliverables.
+        </p>
+        <p>
+          If we detect a material breach of these terms, automated abuse, or payment fraud, we may immediately suspend or revoke access codes and terminate coaching eligibility without notice. If you believe an access restriction was applied in error, you may submit a written appeal within 14 days to <a href={`mailto:${SITE.email}`} class="text-[#D4AF6A] hover:underline">{SITE.email}</a>, and we will review and respond within 5 business days.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-editorial text-xl text-[#F4F1EA]">3. Refund &amp; Cancellation Mechanism</h2>
+        <p>
+          <strong>One-Time Digital Blueprints ($19.99 / $29.98):</strong> Blueprint purchases are strictly one-time charges with zero recurring auto-renewal, so no subscription cancellation is required. Eligible refund requests (technical delivery defect, duplicate billing, or inability to access your unlocked dossier) submitted within 14 calendar days of purchase are reviewed promptly and refunded to the original payment method within 3–5 business days once approved.
+        </p>
+        <p>
+          <strong>Private Coaching Packages ($199–$799):</strong> Unused coaching orders may be canceled for a full refund prior to delivery of your first personalized audit or coaching review. Once bespoke chart analysis and 1-on-1 coaching deliverables have commenced, completed deliverables are non-refundable. Full details are published in our <a href="/refund/" class="text-[#D4AF6A] hover:underline">Refund Policy</a>.
+        </p>
+      </div>
+
+      <div class="border-t border-[#242B3A] pt-4 text-xs text-[#9AA3B5]">
+        Questions regarding these Terms may be directed to <a href={`mailto:${SITE.email}`} class="text-[#D4AF6A] hover:underline">{SITE.email}</a>.
+      </div>
+    </div>
+  </section>
+</BaseLayout>

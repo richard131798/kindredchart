@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const pageUrl = `${SITE.url}/insights/spouse-palace-clash-meaning/`;
+const desc = 'Decode the 6 BaZi Spouse Palace clashes (Zi-Wu, Chou-Wei, Yin-Shen, Mao-You, Chen-Xu, Si-Hai) and how to navigate 90-day conflict windows.';
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Spouse Palace Clash in BaZi: What the 6 Branch Clashes Mean for Love',
+    description: desc,
+    image: `${SITE.url}/og-cover.png`,
+    mainEntityOfPage: pageUrl,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Day Masters', item: `${SITE.url}/insights/` },
+      { '@type': 'ListItem', position: 3, name: 'Spouse Palace Clash Guide', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Does a Spouse Palace clash in BaZi guarantee a breakup?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. In classical BaZi, a clash represents kinetic movement and friction—such as travel, relocation, career pressure, or renegotiating boundaries. Couples who lower reactive texting by 30% during clash months often emerge closer.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How long does a monthly Spouse Palace clash window last?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'A monthly branch clash runs approximately 30 days between solar terms, with peak emotional sensitivity typically clustered across a 14-to-21-day core window.',
+        },
+      },
+    ],
+  },
+];
+
+const clashes = [
+  { pair: '子 ↔ 午 (Rat – Horse)', elements: 'Water vs. Fire', symptom: 'Emotional spikes, sudden hot-and-cold shifts, midnight overthinking', rule: 'Zero serious talks after 10 PM; wait 24h before replying to tense texts' },
+  { pair: '丑 ↔ 未 (Ox – Goat)', elements: 'Earth vs. Earth', symptom: 'Stubborn standoffs, unspoken scorekeeping, heavy silent treatment', rule: 'Schedule 15-minute calm check-ins weekly before small annoyances calcify' },
+  { pair: '寅 ↔ 申 (Tiger – Monkey)', elements: 'Wood vs. Metal', symptom: 'Schedule travel friction, sharp words, independence clashes', rule: 'Plan intentional solo recharge windows and avoid abrupt ultimatums' },
+  { pair: '卯 ↔ 酉 (Rabbit – Rooster)', elements: 'Wood vs. Metal', symptom: 'Tone sensitivity, bruised pride, feeling criticized over small details', rule: 'Lead with appreciation before raising any corrective request' },
+  { pair: '辰 ↔ 戌 (Dragon – Dog)', elements: 'Earth vs. Earth', symptom: 'Values tension, family/career loyalty pressure, protective walls', rule: 'Align on one 90-day shared goal rather than arguing abstract principles' },
+  { pair: '巳 ↔ 亥 (Snake – Pig)', elements: 'Fire vs. Water', symptom: 'Mixed signals, guardedness, reading hidden motives into brief replies', rule: 'Ask one warm clarifying question instead of assuming emotional withdrawal' },
+];
+---
+
+<BaseLayout
+  title={`Spouse Palace Clash in BaZi: 6 Clashes Explained | ${SITE.name}`}
+  description={desc}
+  pageType="guide"
+  jsonLd={schemas}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-[#9AA3B5]">
+        <a href="/insights/" class="hover:text-[#D4AF6A]">← Insights Library</a>
+        <span>·</span>
+        <a href="/" class="hover:text-[#D4AF6A]">Check Your 90-Day Transit</a>
+        <span>·</span>
+        <a href="/coaching/" class="hover:text-[#D4AF6A]">Private Coaching</a>
+      </div>
+      <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#4FA892]">
+        Timing Mechanics · 6 Classical Branch Clashes (六冲)
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl text-[#F4F1EA] leading-tight">
+        Spouse Palace Clash in BaZi: How to Navigate 90-Day Friction Windows Without Self-Sabotage
+      </h1>
+      <p class="text-sm leading-relaxed text-[#D6D2C7]">
+        Your Day Branch is your Spouse Palace—the chamber governing daily domestic peace, trust repair, and romantic timing. Whenever a partner’s Day Branch or an incoming solar-term month directly opposes it (a classical Six-Clash), emotions feel 2× louder than usual.
+      </p>
+      <a href="/" class="kc-btn-gold inline-block rounded-xl px-5 py-2.5 text-xs uppercase tracking-wider">
+        Scan My Next 12 Months Free →
+      </a>
+    </div>
+
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">All 6 BaZi Spouse Palace Clashes &amp; Pacing Rules</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[#242B3A] text-[11px] font-mono-tech uppercase text-[#9AA3B5]">
+              <th class="py-2.5 pr-3">Branch Clash</th>
+              <th class="py-2.5 pr-3">Polarity</th>
+              <th class="py-2.5 pr-3">Common Relational Pattern</th>
+              <th class="py-2.5">Protective Pacing Rule</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#242B3A]/60 text-[#D6D2C7]">
+            {clashes.map((c) => (
+              <tr>
+                <td class="py-3 pr-3 font-medium text-[#D4AF6A] whitespace-nowrap">{c.pair}</td>
+                <td class="py-3 pr-3 font-mono-tech text-[#4FA892]">{c.elements}</td>
+                <td class="py-3 pr-3 text-[#9AA3B5]">{c.symptom}</td>
+                <td class="py-3">{c.rule}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">The 3-Step Clash Window Protocol</h2>
+      <ul class="space-y-2 text-xs leading-relaxed text-[#D6D2C7] list-disc pl-5">
+        <li><strong>Step 1 — Label the Weather Early:</strong> Recognizing a 30-day clash month keeps you from mistaking temporary stress for permanent incompatibility.</li>
+        <li><strong>Step 2 — Cut Text Volume by 30%:</strong> Written messages strip vocal warmth; move sensitive discussions to short calm calls or daytime walks.</li>
+        <li><strong>Step 3 — Channel Kinetic Energy Positively:</strong> Book a weekend trip, reorganize a room, or focus on a creative sprint to absorb clash momentum constructively.</li>
+      </ul>
+      <pre class="whitespace-pre-wrap rounded-xl border border-[#242B3A] bg-[#0B0E14] p-4 text-xs text-[#F4F1EA] font-mono-tech"><code>Clash De-Escalation Script:
+"I notice we’re both carrying heavy pressure this week. Let’s pause the heavy talk tonight and revisit calmly after we’ve both had a good night’s sleep."</code></pre>
+    </div>
+
+    <div class="kc-card-gold rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1 max-w-xl">
+        <div class="font-editorial text-2xl text-[#F4F1EA]">Are You Entering a Spouse Palace Clash Window?</div>
+        <p class="text-xs text-[#D6D2C7]">Check your next 12 monthly transits free or book a 15-minute private audit with Coach Elena.</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a href="/" class="kc-btn-gold rounded-xl px-5 py-2.5 text-xs uppercase tracking-wider">Check Timing Free →</a>
+        <a href="/coaching/" class="rounded-xl border border-[#242B3A] bg-[#0B0E14] px-4 py-2.5 text-xs text-[#D6D2C7] hover:border-[#D4AF6A]">Private Coaching</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

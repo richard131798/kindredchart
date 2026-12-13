@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const pageUrl = `${SITE.url}/insights/bazi-vs-western-astrology-synastry/`;
+const desc = 'Eastern BaZi vs. Western astrology synastry: compare 518,400 Four Pillars charts against 12 Sun signs for love compatibility and timing.';
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Eastern BaZi vs. Western Astrology Synastry: Why Four Pillars Catch Hidden Friction',
+    description: desc,
+    image: `${SITE.url}/og-cover.png`,
+    mainEntityOfPage: pageUrl,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Day Masters', item: `${SITE.url}/insights/` },
+      { '@type': 'ListItem', position: 3, name: 'BaZi vs Western Synastry', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Is Eastern BaZi more accurate than Western Sun-sign compatibility?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'While Western Sun signs divide births into 12 monthly buckets, BaZi isolates the exact Day Master (1 of 10 Heavenly Stems) and Spouse Palace (1 of 12 Earthly Branches), producing 518,400 unique Four Pillars combinations.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can you run BaZi synastry without knowing your partner’s birth hour?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Unlike Western Rising-sign synastry—which fails without an exact birth minute—BaZi 3-Pillar synastry preserves 100% of the Day Master and Spouse Palace structure from the birth date alone.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`Eastern BaZi vs. Western Astrology Synastry | ${SITE.name}`}
+  description={desc}
+  pageType="guide"
+  jsonLd={schemas}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-[#9AA3B5]">
+        <a href="/insights/" class="hover:text-[#D4AF6A]">← Insights Library</a>
+        <span>·</span>
+        <a href="/" class="hover:text-[#D4AF6A]">Free Synastry Calculator</a>
+      </div>
+      <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#D4AF6A]">
+        Methodology Comparison · 518,400 Charts vs. 12 Signs
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl text-[#F4F1EA] leading-tight">
+        Eastern BaZi vs. Western Astrology Synastry: Why Four Pillars Catch Hidden Friction
+      </h1>
+      <p class="text-sm leading-relaxed text-[#D6D2C7]">
+        Millions of people check Western Sun-sign compatibility every week, only to feel blindsided when a “95% Leo–Sagittarius match” collapses after 90 days. Classical Eastern BaZi (Four Pillars of Destiny) approaches love through elemental balance, exact birth-day wiring, and decade-scale timing cycles.
+      </p>
+      <a href="/" class="kc-btn-gold inline-block rounded-xl px-5 py-2.5 text-xs uppercase tracking-wider">
+        Compare Your Couple Chart Free →
+      </a>
+    </div>
+
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">Head-to-Head Comparison Table</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[#242B3A] text-[11px] font-mono-tech uppercase text-[#9AA3B5]">
+              <th class="py-2.5 pr-3">Feature</th>
+              <th class="py-2.5 pr-3">Eastern BaZi Synastry</th>
+              <th class="py-2.5">Western Sun-Sign / App Synastry</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#242B3A]/60 text-[#D6D2C7]">
+            <tr>
+              <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Core Identity Anchor</td>
+              <td class="py-3 pr-3 text-[#4FA892]">Exact Birth Day Stem (Day Master · 60 Day Pillars)</td>
+              <td class="py-3 text-[#9AA3B5]">Solar Month (12 signs shared by 600M+ people)</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Marriage &amp; Intimacy House</td>
+              <td class="py-3 pr-3 text-[#4FA892]">Spouse Palace (Day Branch) — independent of birth hour</td>
+              <td class="py-3 text-[#9AA3B5]">7th House — requires exact birth minute &amp; city</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Timing Precision</td>
+              <td class="py-3 pr-3 text-[#D4AF6A]">10-Year Luck Pillars (DaYun) + 12 Monthly Transits</td>
+              <td class="py-3 text-[#9AA3B5]">Shared planetary retrogrades affecting everyone identically</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Total Combinations</td>
+              <td class="py-3 pr-3 font-mono-tech text-[#4FA892]">518,400 distinct Four-Pillar charts</td>
+              <td class="py-3 font-mono-tech text-[#9AA3B5]">12 Sun signs (144 pairs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">4 Practical Reasons Relationship Coaches Prefer BaZi</h2>
+      <ul class="space-y-2.5 text-xs leading-relaxed text-[#D6D2C7] list-disc pl-5">
+        <li><strong>Separates Chemistry from Timing:</strong> Two charts can hold 84% structural harmony yet hit a 60-day Spouse Palace clash triggered by external career stress.</li>
+        <li><strong>Works Without a Partner’s Birth Hour:</strong> Checking “Unknown birth time” preserves 100% of the Day Master and Spouse Palace—crucial in early dating.</li>
+        <li><strong>Maps Elemental Hunger:</strong> If your chart runs 82% Fire and 14% Water, you naturally gravitate toward calm Water-heavy partners who later frustrate you with slow replies.</li>
+        <li><strong>Actionable Pacing Rules:</strong> Instead of vague personality adjectives, elemental polarity yields concrete 24-hour cool-down and communication norms.</li>
+      </ul>
+      <pre class="whitespace-pre-wrap rounded-xl border border-[#242B3A] bg-[#0B0E14] p-4 text-xs text-[#F4F1EA] font-mono-tech"><code>Checklist before judging compatibility:
+1. Verify Day Master polarity (Generating vs. Controlling)
+2. Check Day Branch for Six-Harmony (+) or Six-Clash (↔)
+3. Inspect the next 90-day seasonal transit before issuing ultimatums</code></pre>
+    </div>
+
+    <div class="kc-card-gold rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1 max-w-xl">
+        <div class="font-editorial text-2xl text-[#F4F1EA]">Test Eastern Synastry on Your Own Relationship</div>
+        <p class="text-xs text-[#D6D2C7]">Generate your deterministic Four Pillars chart free in 30 seconds — zero signup required.</p>
+      </div>
+      <a href="/" class="kc-btn-gold rounded-xl px-5 py-3 text-xs uppercase tracking-wider">Launch Free Calculator →</a>
+    </div>
+  </article>
+</BaseLayout>

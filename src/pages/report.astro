@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`20-Page Relationship Blueprint — ${SITE.name}`}
+  description="Read and export your personalized 20-page Eastern BaZi Relationship & 12-Month Timing Blueprint as a print-ready A4 PDF."
+  pageType="report"
+  noindex={true}
+>
+  <!-- Sticky Action Bar (Hidden in Print/PDF) -->
+  <div class="sticky top-[57px] z-30 border-b border-[#242B3A] bg-[#0D111A]/95 backdrop-blur no-print">
+    <div class="mx-auto max-w-4xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/" class="text-xs text-[#9AA3B5] hover:text-[#D4AF6A] shrink-0">← Edit Chart</a>
+        <span class="text-[#242B3A]">|</span>
+        <span id="bar-code" class="font-mono-tech text-xs text-[#D4AF6A] truncate">Blueprint #B4821</span>
+        <span id="bar-status" class="rounded-full border border-[#D4AF6A]/45 bg-[#131823] px-2.5 py-0.5 text-[10px] font-mono-tech text-[#D4AF6A]">
+          Preview Mode
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          id="bar-unlock-btn"
+          href="/#btn-open-upgrade-modal"
+          class="kc-btn-gold rounded-lg px-4 py-1.5 text-xs uppercase tracking-wider"
+        >
+          Unlock All 20 Pages — $19.99
+        </a>
+        <button
+          type="button"
+          id="btn-print-pdf"
+          class="hidden kc-btn-gold cursor-pointer rounded-lg px-4 py-1.5 text-xs uppercase tracking-wider"
+        >
+          Export 20-Page PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paywall Unlock Banner (Visible only when locked) -->
+  <section id="paywall-bar" class="mx-auto max-w-4xl px-4 pt-6 no-print">
+    <div class="kc-card-gold rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div id="paywall-kicker" class="text-[11px] font-mono-tech uppercase tracking-wider text-[#D4AF6A]">
+          PREVIEW MODE · PAGES 1–2 UNLOCKED
+        </div>
+        <div class="font-editorial text-xl text-[#F4F1EA]">
+          Unlock Pages 3–20, Full A4 PDF Export &amp; Your 15-Min Coach Voucher
+        </div>
+        <p class="text-xs text-[#D6D2C7]">
+          Already purchased? Enter your receipt email or unlock code below to reveal every page instantly.
+        </p>
+      </div>
+      <div class="w-full sm:w-auto flex flex-col gap-2 min-w-[240px]">
+        <div class="flex gap-2">
+          <input id="rep-unlock-input" type="text" placeholder="Receipt email or code" class="kc-input flex-1 rounded-lg px-3 py-2 text-xs" />
+          <button id="rep-unlock-btn" type="button" class="cursor-pointer rounded-lg border border-[#D4AF6A]/70 bg-[#131823] px-3 py-2 text-xs font-medium text-[#D4AF6A] hover:bg-[#1B2336]">
+            Unlock
+          </button>
+        </div>
+        <div id="rep-unlock-msg" class="text-[11px] font-mono-tech text-[#9AA3B5]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20-Page Structured Report Container -->
+  <article id="report-pages" class="mx-auto max-w-4xl px-4 py-8 space-y-6">
+    <div class="kc-card rounded-2xl p-10 text-center text-sm text-[#9AA3B5]">
+      Preparing your 20-page Eastern Relationship Blueprint...
+    </div>
+  </article>
+
+  <script>
+    import { calculateSynastry, type BirthInput } from '../lib/bazi-engine';
+    import { buildTwentyPageReport, type FullBlueprintReport } from '../lib/report-engine';
+    import { verifyUnlockCode, consumeHashUnlockCode, wireCheckoutLink } from '../lib/checkout-client';
+
+    const STORAGE_KEY = 'kc_latest_input_v1';
+    const params = new URLSearchParams(location.search);
+    const isDemoSample = params.get('demo') === 'sample';
+
+    let payload: { mode: 'couple' | 'solo'; personA: BirthInput; personB?: BirthInput; includeCalendarBump?: boolean } = {
+      mode: 'couple',
+      personA: { name: 'Claire', date: '1994-05-14', time: '07:30', unknownTime: false, stage: 'distance' },
+      personB: { name: 'Julian', date: '1992-11-02', unknownTime: true, stage: 'distance' },
+      includeCalendarBump: true,
+    };
+
+    if (!isDemoSample) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved?.personA?.date) {
+          payload = {
+            mode: saved.mode === 'solo' ? 'solo' : 'couple',
+            personA: saved.personA,
+            personB: saved.mode === 'solo' ? undefined : saved.personB,
+            includeCalendarBump: saved.includeCalendarBump !== false,
+          };
+        }
+      } catch {}
+    }
+
+    let isUnlocked = false;
+    try {
+      isUnlocked = !isDemoSample && localStorage.getItem('mf_unlocked') === '1';
+    } catch {}
+
+    const container = document.getElementById('report-pages') as HTMLElement;
+    const barCode = document.getElementById('bar-code') as HTMLElement;
+    const barStatus = document.getElementById('bar-status') as HTMLElement;
+    const barUnlockBtn = document.getElementById('bar-unlock-btn') as HTMLAnchorElement;
+    const printBtn = document.getElementById('btn-print-pdf') as HTMLButtonElement;
+    const paywallBar = document.getElementById('paywall-bar') as HTMLElement;
+    const paywallKicker = document.getElementById('paywall-kicker') as HTMLElement;
+
+    function renderReport(report: FullBlueprintReport) {
+      barCode.textContent = isDemoSample
+        ? `Editorial Sample · #${report.reportCode}`
+        : `Blueprint #${report.reportCode} · 20 Pages`;
+
+      if (isUnlocked) {
+        barStatus.textContent = 'Full Edition Unlocked';
+        barStatus.className = 'rounded-full border border-[#4FA892]/50 bg-[#131823] px-2.5 py-0.5 text-[10px] font-mono-tech text-[#4FA892]';
+        barUnlockBtn.classList.add('hidden');
+        printBtn.classList.remove('hidden');
+        paywallBar.classList.add('hidden');
+      } else {
+        barStatus.textContent = isDemoSample ? 'Virtual Sample (Claire & Julian)' : 'Preview · 18 Pages Locked';
+        if (isDemoSample) {
+          paywallKicker.textContent = 'EDITORIAL SAMPLE EDITION · VIRTUAL COUPLE PREVIEW';
+        }
+      }
+
+      const freePages = isDemoSample ? new Set([1, 2, 13, 18]) : new Set([1, 2]);
+
+      container.innerHTML = report.sections
+        .map((sec) => {
+          const isCover = sec.pageNumber === 1;
+          const pageId = `page-${sec.pageNumber}`;
+          const locked = !isUnlocked && !freePages.has(sec.pageNumber);
+
+          if (isCover) {
+            return `
+              <section id="${pageId}" class="report-page report-cover rounded-2xl border border-[#D4AF6A]/60 bg-[#0B0E14] p-8 sm:p-14 flex flex-col justify-between min-h-[520px] space-y-10">
+                <div class="flex items-center justify-between text-xs font-mono-tech text-[#D4AF6A] uppercase tracking-[0.2em]">
+                  <span>KINDRED CHART · ${isDemoSample ? 'SAMPLE DOSSIER' : 'PRIVATE DOSSIER'}</span>
+                  <span>#${report.reportCode}</span>
+                </div>
+                <div class="space-y-4 py-8">
+                  <div class="text-xs font-mono-tech uppercase tracking-[0.22em] text-[#4FA892]">
+                    20-Page Eastern BaZi &amp; Relationship Timing Blueprint
+                  </div>
+                  <h1 class="font-editorial text-4xl sm:text-5xl text-[#F4F1EA] leading-tight">${sec.title}</h1>
+                  <p class="text-base text-[#D4AF6A] font-editorial italic">${sec.subtitle}</p>
+                  <div class="pt-4 space-y-2 max-w-2xl text-sm leading-relaxed text-[#9AA3B5]">
+                    ${sec.body.map((p) => `<p>${p}</p>`).join('')}
+                  </div>
+                </div>
+                ${
+                  sec.callout
+                    ? `<div class="rounded-xl border border-[#242B3A] bg-[#131823] p-4 space-y-1">
+                        <div class="text-[10px] font-mono-tech uppercase tracking-widest text-[#D4AF6A]">${sec.callout.label}</div>
+                        <div class="font-mono-tech text-xs text-[#D6D2C7]">${sec.callout.text}</div>
+                      </div>`
+                    : ''
+                }
+              </section>
+            `;
+          }
+
+          if (locked) {
+            return `
+              <section id="${pageId}" class="kc-card rounded-2xl p-6 sm:p-8 space-y-4 relative overflow-hidden no-print">
+                <div class="flex items-center justify-between border-b border-[#242B3A] pb-3 text-[11px] font-mono-tech uppercase tracking-wider">
+                  <span class="text-[#D4AF6A]">${sec.chapter}</span>
+                  <span class="text-[#788296]">🔒 Locked · Page ${String(sec.pageNumber).padStart(2, '0')} / 20</span>
+                </div>
+                <div class="space-y-1">
+                  <h2 class="font-editorial text-2xl text-[#F4F1EA]">${sec.title}</h2>
+                  <p class="text-xs font-mono-tech text-[#4FA892]">${sec.subtitle}</p>
+                </div>
+                <div class="kc-blur-lock space-y-2 text-sm text-[#9AA3B5]">
+                  <p>${sec.body[0] || ''}</p>
+                  <p>${sec.body[1] || 'Detailed personalized timing analysis and communication guidance unlocked in the complete dossier.'}</p>
+                </div>
+              </section>
+            `;
+          }
+
+          return `
+            <section id="${pageId}" class="report-page kc-card rounded-2xl p-6 sm:p-10 space-y-5">
+              <div class="flex items-center justify-between border-b border-[#242B3A] pb-3 text-[11px] font-mono-tech uppercase tracking-wider">
+                <span class="text-[#D4AF6A] print-gold-accent">${sec.chapter}</span>
+                <span class="text-[#788296] print-muted-text">Page ${String(sec.pageNumber).padStart(2, '0')} / 20</span>
+              </div>
+
+              <div class="space-y-1.5">
+                <h2 class="font-editorial text-2xl sm:text-3xl text-[#F4F1EA] print-dark-text">${sec.title}</h2>
+                <p class="text-xs font-mono-tech text-[#4FA892] print-gold-accent">${sec.subtitle}</p>
+              </div>
+
+              <div class="space-y-3.5 text-sm leading-relaxed text-[#D6D2C7] print-dark-text">
+                ${sec.body.map((p) => `<p>${p}</p>`).join('')}
+              </div>
+
+              ${
+                sec.callout
+                  ? `<div class="print-box rounded-xl border border-[#D4AF6A]/45 bg-[#151D2B] p-4 space-y-1.5">
+                      <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#D4AF6A] print-gold-accent">${sec.callout.label}</div>
+                      <p class="text-xs text-[#F4F1EA] print-dark-text">${sec.callout.text}</p>
+                    </div>`
+                  : ''
+              }
+
+              ${
+                sec.isCoachVoucher
+                  ? `<div class="pt-2 no-print">
+                      <a href="${'/coaching/?voucher=' + report.reportCode}" class="kc-btn-gold inline-block rounded-xl px-5 py-3 text-xs uppercase tracking-wider">
+                        Activate Free 15-Min Coach Audit (#${report.reportCode}) →
+                      </a>
+                    </div>`
+                  : ''
+              }
+            </section>
+          `;
+        })
+        .join('');
+    }
+
+    const syn = calculateSynastry(payload.personA, payload.personB);
+    const baseReport = buildTwentyPageReport(syn, payload.includeCalendarBump !== false);
+
+    // Silent server-side prose enrichment ONLY for unlocked paying buyers
+    async function maybeSilentEnhance() {
+      if (!isUnlocked) return;
+      try {
+        const res = await fetch('/api/report/enhance', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            personA: payload.personA,
+            personB: payload.personB,
+            includeCalendarBump: payload.includeCalendarBump !== false,
+          }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.mode === 'llm-enhanced' && data?.report) renderReport(data.report);
+        }
+      } catch {}
+    }
+
+    const hashCode = consumeHashUnlockCode();
+    if (hashCode && !isDemoSample) {
+      verifyUnlockCode(hashCode).then((res) => {
+        if (res.unlocked) {
+          isUnlocked = true;
+          renderReport(baseReport);
+          maybeSilentEnhance();
+        }
+      });
+    }
+
+    wireCheckoutLink(barUnlockBtn);
+    renderReport(baseReport);
+    maybeSilentEnhance();
+
+    printBtn.addEventListener('click', () => {
+      if (isUnlocked) window.print();
+    });
+
+    document.getElementById('rep-unlock-btn')?.addEventListener('click', async () => {
+      const inp = document.getElementById('rep-unlock-input') as HTMLInputElement;
+      const msg = document.getElementById('rep-unlock-msg');
+      if (!inp || !msg) return;
+      msg.textContent = 'Verifying...';
+      const res = await verifyUnlockCode(inp.value);
+      if (res.unlocked) {
+        isUnlocked = true;
+        msg.textContent = '✓ Full 20-page dossier unlocked!';
+        renderReport(baseReport);
+        maybeSilentEnhance();
+      } else {
+        msg.textContent = res.error || 'Access code or email not found yet.';
+      }
+    });
+  </script>
+</BaseLayout>

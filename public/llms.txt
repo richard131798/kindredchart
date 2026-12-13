@@ -1,0 +1,37 @@
+# Kindred Chart
+
+> Deterministic Eastern Four Pillars (BaZi) Synastry, Five-Element Love Chemistry & Private Relationship Coaching.
+
+## Overview
+Kindred Chart calculates deterministic solar-term Four Pillars (BaZi) compatibility charts directly in the browser, translates classical Day Master and Spouse Palace interactions into practical modern relationship psychology, generates 20-page print-ready PDF blueprints, and offers 1-on-1 private relationship reset coaching.
+
+## Key Pages
+- Synastry Calculator Workbench: https://kindredchart.com/
+- 100 Couple Compatibility Matrix (10x10 BaZi): https://kindredchart.com/compatibility/
+- Mobile Companion App (iOS / PWA): https://kindredchart.com/app/
+- Private Relationship Coaching ($199–$799): https://kindredchart.com/coaching/
+- 10 Day Master Love Archetypes Library: https://kindredchart.com/insights/
+  - BaZi vs. Western Astrology Synastry: https://kindredchart.com/insights/bazi-vs-western-astrology-synastry/
+  - Spouse Palace Clash Meaning & 6 Clashes: https://kindredchart.com/insights/spouse-palace-clash-meaning/
+  - Yang Wood Day Master: https://kindredchart.com/insights/yang-wood-day-master-in-love/
+  - Yin Wood Day Master: https://kindredchart.com/insights/yin-wood-day-master-in-love/
+  - Yang Fire Day Master: https://kindredchart.com/insights/yang-fire-day-master-in-love/
+  - Yin Fire Day Master: https://kindredchart.com/insights/yin-fire-day-master-in-love/
+  - Yang Earth Day Master: https://kindredchart.com/insights/yang-earth-day-master-in-love/
+  - Yin Earth Day Master: https://kindredchart.com/insights/yin-earth-day-master-in-love/
+  - Yang Metal Day Master: https://kindredchart.com/insights/yang-metal-day-master-in-love/
+  - Yin Metal Day Master: https://kindredchart.com/insights/yin-metal-day-master-in-love/
+  - Yang Water Day Master: https://kindredchart.com/insights/yang-water-day-master-in-love/
+  - Yin Water Day Master: https://kindredchart.com/insights/yin-water-day-master-in-love/
+- About: https://kindredchart.com/about/
+- Privacy Policy: https://kindredchart.com/privacy/
+- Terms of Service: https://kindredchart.com/terms/
+- Refund Policy: https://kindredchart.com/refund/
+
+## Contact
+- Email: team@kindredchart.com
+
+## Agentic & Read-Only MCP Discovery
+- [AI Catalog (ARD 1.0)](https://kindredchart.com/.well-known/ai-catalog.json): Machine-readable catalog of Kindred Chart read-only MCP resources
+- [MCP Server Card](https://kindredchart.com/mcp/server-card): SEP-2127 tool schemas and transport metadata
+- [Read-Only MCP Endpoint](https://kindredchart.com/mcp): Streamable HTTP JSON-RPC 2.0 endpoint exposing `get_site_overview`

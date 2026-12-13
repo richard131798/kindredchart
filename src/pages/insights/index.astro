@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import { RICH_DAY_MASTERS } from '../../data/day-masters-rich';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '10 BaZi Day Master Love Archetypes & Eastern Synastry Library',
+    url: `${SITE.url}/insights/`,
+    description:
+      'Compare all 10 Eastern BaZi Day Master love archetypes, 5-Element synastry scores, and Spouse Palace timing guides.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Day Masters & Insights', item: `${SITE.url}/insights/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How is a BaZi Day Master different from a Chinese Zodiac animal?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Your Chinese Zodiac animal comes only from your birth year, whereas your BaZi Day Master is the exact Heavenly Stem of your birth day—governing your intimate attachment wiring and Spouse Palace interactions.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How many total chart combinations exist in Eastern Four Pillars?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Combining Year, Month, Day, and Hour pillars yields 518,400 distinct Four Pillars configurations—far more granular than 12 Western Sun signs.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`10 BaZi Day Masters in Love & Synastry | ${SITE.name}`}
+  description="Compare all 10 Eastern BaZi Day Master love archetypes, 5-Element synastry scores, and Spouse Palace conflict guides."
+  pageType="guides_index"
+  jsonLd={schemas}
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-10">
+    <!-- Hero + Above-the-Fold Tool CTA Bridge -->
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-[11px] font-mono-tech uppercase tracking-[0.22em] text-[#D4AF6A]">
+          Eastern Relationship Library · 10 Stems · 60 Pillars · 518,400 Charts
+        </div>
+        <h1 class="font-editorial text-3xl sm:text-5xl text-[#F4F1EA]">
+          The 10 BaZi Day Master Love Archetypes
+        </h1>
+        <p class="text-sm leading-relaxed text-[#9AA3B5]">
+          Your Day Master — one of 10 Heavenly Stems anchored to your exact birth date across 24 solar terms — governs how you bond, react under stress, and navigate your Spouse Palace.
+        </p>
+      </div>
+      <a href="/" class="kc-btn-gold rounded-xl px-5 py-3 text-xs uppercase tracking-wider shrink-0">
+        Open Free Synastry Calculator →
+      </a>
+    </div>
+
+    <!-- Featured Deep-Dive Comparisons -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a href="/insights/bazi-vs-western-astrology-synastry/" class="kc-card-gold rounded-2xl p-5 space-y-2 group">
+        <div class="text-[10px] font-mono-tech uppercase tracking-wider text-[#D4AF6A]">Comparison Guide · 518,400 vs 12</div>
+        <h2 class="font-editorial text-xl text-[#F4F1EA] group-hover:text-[#D4AF6A] transition-colors">
+          Eastern BaZi vs. Western Astrology Synastry: Why Four Pillars Catch Hidden Friction
+        </h2>
+        <p class="text-xs text-[#D6D2C7]">Side-by-side breakdown of Day Masters, 10-year Luck Pillars, and unknown-birth-time accuracy.</p>
+      </a>
+      <a href="/insights/spouse-palace-clash-meaning/" class="kc-card rounded-2xl p-5 space-y-2 group">
+        <div class="text-[10px] font-mono-tech uppercase tracking-wider text-[#4FA892]">Timing Alert Guide · 90-Day Windows</div>
+        <h2 class="font-editorial text-xl text-[#F4F1EA] group-hover:text-[#D4AF6A] transition-colors">
+          Spouse Palace Clash in BaZi: What the 6 Branch Clashes Mean for Your Relationship
+        </h2>
+        <p class="text-xs text-[#9AA3B5]">Decode Zi-Wu, Chou-Wei, and Yin-Shen clashes plus exact 48-hour pacing rules to protect trust.</p>
+      </a>
+    </div>
+
+    <!-- Reference Comparison Table -->
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">Quick Comparison: All 10 Day Masters in Love</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[#242B3A] text-[11px] font-mono-tech uppercase text-[#9AA3B5]">
+              <th class="py-2.5 pr-3">Stem</th>
+              <th class="py-2.5 pr-3">Day Master</th>
+              <th class="py-2.5 pr-3">Love Archetype</th>
+              <th class="py-2.5 pr-3">Top Resonant Matches</th>
+              <th class="py-2.5">Guide</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#242B3A]/60 text-[#D6D2C7]">
+            {RICH_DAY_MASTERS.map((dm) => (
+              <tr>
+                <td class="py-3 pr-3 font-editorial text-lg text-[#D4AF6A]">{dm.zh}</td>
+                <td class="py-3 pr-3 font-medium text-[#F4F1EA]">{dm.en}</td>
+                <td class="py-3 pr-3 text-[#4FA892]">{dm.archetype}</td>
+                <td class="py-3 pr-3 text-[#9AA3B5]">{dm.bestMatches.join(' · ')}</td>
+                <td class="py-3">
+                  <a href={`/insights/${dm.slug}/`} class="text-[#D4AF6A] hover:underline">Read Guide →</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Quick Formula + Reading Checklist -->
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">How Classical Zi-Ping BaZi Evaluates Compatibility</h2>
+      <ul class="space-y-2 text-xs leading-relaxed text-[#D6D2C7] list-disc pl-5">
+        <li><strong>24 Solar-Term Boundaries:</strong> Monthly pillars shift on astronomical solar terms (such as Feb 4 for Start of Spring), not the 1st of the Gregorian month.</li>
+        <li><strong>Day Branch = Spouse Palace:</strong> Your birth day’s Earthly Branch maps domestic rhythm and conflict recovery across 12 branch interactions (6 Harmonies &amp; 6 Clashes).</li>
+        <li><strong>3-Pillar Fallback:</strong> When a partner’s birth hour is unknown, 75% of synastry structure remains intact across Year, Month, and Day pillars.</li>
+        <li><strong>90-Day Timing Windows:</strong> Seasonal transits against your Spouse Palace flag elevated friction months 30 to 90 days ahead.</li>
+      </ul>
+      <pre class="whitespace-pre-wrap rounded-xl border border-[#242B3A] bg-[#0B0E14] p-3.5 text-xs text-[#D6D2C7] font-mono-tech"><code>Synastry Resonance = Day Master Polarity (35%) + Spouse Palace Harmony/Clash (35%) + 5-Element Complementarity (30%)</code></pre>
+      <div class="pt-1 flex flex-wrap gap-3">
+        <a href="/" class="kc-btn-gold rounded-xl px-5 py-2.5 text-xs uppercase tracking-wider">Calculate My Day Master Free →</a>
+        <a href="/coaching/" class="rounded-xl border border-[#242B3A] bg-[#0B0E14] px-4 py-2.5 text-xs text-[#D6D2C7] hover:border-[#D4AF6A]">Explore Private Coaching ($199–$799)</a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {RICH_DAY_MASTERS.map((dm) => (
+        <a href={`/insights/${dm.slug}/`} class="kc-card rounded-2xl p-6 space-y-3 group">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="font-editorial text-3xl text-[#D4AF6A]">{dm.zh}</span>
+              <div>
+                <h2 class="font-editorial text-xl text-[#F4F1EA] group-hover:text-[#D4AF6A] transition-colors">
+                  {dm.en} — {dm.archetype}
+                </h2>
+                <div class="text-[11px] font-mono-tech text-[#4FA892]">{dm.polarity} {dm.element} · 6 Pillars</div>
+              </div>
+            </div>
+            <span class="text-xs text-[#9AA3B5] group-hover:text-[#D4AF6A]">Read →</span>
+          </div>
+          <p class="text-xs leading-relaxed text-[#9AA3B5]">{dm.uniqueIntro}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

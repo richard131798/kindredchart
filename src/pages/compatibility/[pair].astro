@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import { COMPATIBILITY_PAIRS } from '../../data/compatibility-matrix';
+
+export function getStaticPaths() {
+  return COMPATIBILITY_PAIRS.map((pair) => ({
+    params: { pair: pair.slug },
+    props: { pair },
+  }));
+}
+
+const { pair } = Astro.props;
+const pageUrl = `${SITE.url}/compatibility/${pair.slug}/`;
+const related = COMPATIBILITY_PAIRS.filter((p) => p.stemA.zh === pair.stemA.zh && p.slug !== pair.slug).slice(0, 4);
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${pair.headline}: ${pair.relationType} (${pair.baselineScore}% Fit)`,
+    description: pair.shortDesc,
+    image: `${SITE.url}/og-cover.png`,
+    mainEntityOfPage: pageUrl,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: '100 Couple Matrix', item: `${SITE.url}/compatibility/` },
+      { '@type': 'ListItem', position: 3, name: `${pair.stemA.en} & ${pair.stemB.en}`, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pair.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`${pair.stemA.en} & ${pair.stemB.en} Compatibility (${pair.baselineScore}%) | ${SITE.name}`}
+  description={pair.shortDesc}
+  pageType="guide"
+  jsonLd={schemas}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <!-- Breadcrumbs + Hero + Above-the-Fold Tool Bridge -->
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-[#9AA3B5]">
+        <a href="/compatibility/" class="hover:text-[#D4AF6A]">← 100 Couple Matrix</a>
+        <span>·</span>
+        <a href={`/insights/${pair.stemA.slug}/`} class="hover:text-[#D4AF6A]">{pair.stemA.en} Guide</a>
+        <span>·</span>
+        <a href={`/insights/${pair.stemB.slug}/`} class="hover:text-[#D4AF6A]">{pair.stemB.en} Guide</a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#4FA892]">
+            {pair.relationType} · Baseline Fit {pair.baselineScore}% · Eastern BaZi Synastry
+          </div>
+          <h1 class="font-editorial text-3xl sm:text-4xl text-[#F4F1EA] leading-tight">
+            {pair.headline}
+          </h1>
+        </div>
+        <div class="rounded-2xl border border-[#D4AF6A]/60 bg-[#131823] px-5 py-3 text-center shrink-0">
+          <div class="font-mono-tech text-2xl font-semibold text-[#D4AF6A]">{pair.baselineScore}%</div>
+          <div class="text-[10px] font-mono-tech uppercase text-[#9AA3B5]">Baseline Fit</div>
+        </div>
+      </div>
+
+      <p class="text-sm leading-relaxed text-[#D6D2C7]">{pair.uniqueIntro}</p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="/" class="kc-btn-gold rounded-xl px-5 py-2.5 text-xs uppercase tracking-wider">
+          Calculate Your Exact {pair.stemA.en} × {pair.stemB.en} Birth Dates →
+        </a>
+        <a href="/coaching/" class="rounded-xl border border-[#242B3A] bg-[#131823] px-4 py-2.5 text-xs text-[#D6D2C7] hover:border-[#D4AF6A]">
+          Private Coaching ($199–$399)
+        </a>
+      </div>
+    </div>
+
+    <!-- Real-World Conflict Scenario & 5 Key Signals -->
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">Core Chemistry &amp; Real-World Stress Dynamic</h2>
+      <div class="rounded-xl border-l-2 border-[#D4AF6A] bg-[#0F141F] p-4 space-y-1">
+        <div class="text-[11px] font-mono-tech uppercase text-[#D4AF6A]">Typical Friction Moment</div>
+        <p class="text-xs leading-relaxed text-[#D6D2C7]">{pair.scenario}</p>
+      </div>
+      <h3 class="font-editorial text-lg text-[#F4F1EA] pt-1">5 Key Signals in a {pair.stemA.en} × {pair.stemB.en} Bond</h3>
+      <ul class="space-y-2 text-xs leading-relaxed text-[#D6D2C7] list-disc pl-5">
+        {pair.strengths.map((s) => (
+          <li>{s}</li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Side-by-Side Comparison Table -->
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">{pair.stemA.en} vs. {pair.stemB.en} Relationship Comparison</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[#242B3A] text-[11px] font-mono-tech uppercase text-[#9AA3B5]">
+              <th class="py-2.5 pr-3">Dimension</th>
+              <th class="py-2.5 pr-3 text-[#D4AF6A]">{pair.stemA.en} ({pair.stemA.zh})</th>
+              <th class="py-2.5 pr-3 text-[#4FA892]">{pair.stemB.en} ({pair.stemB.zh})</th>
+              <th class="py-2.5">Alignment Rule</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#242B3A]/60 text-[#D6D2C7]">
+            {pair.tableRows.map((r) => (
+              <tr>
+                <td class="py-3 pr-3 font-medium text-[#F4F1EA] whitespace-nowrap">{r.dimension}</td>
+                <td class="py-3 pr-3 text-[#D6D2C7]">{r.personAView}</td>
+                <td class="py-3 pr-3 text-[#D6D2C7]">{r.personBView}</td>
+                <td class="py-3 text-[#9AA3B5]">{r.alignmentTip}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Copyable De-Escalation Script -->
+    <div class="kc-card-gold rounded-2xl p-6 space-y-4">
+      <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#D4AF6A]">Calibrated Communication Script</div>
+      <h2 class="font-editorial text-xl text-[#F4F1EA]">What to Send When Tension Spikes</h2>
+      <pre class="whitespace-pre-wrap rounded-xl border border-[#242B3A] bg-[#0B0E14] p-4 text-xs leading-relaxed text-[#F4F1EA] font-mono-tech"><code>{pair.script}</code></pre>
+      <div class="flex flex-wrap gap-3">
+        <a href="/" class="kc-btn-gold rounded-xl px-5 py-2.5 text-xs uppercase tracking-wider">
+          Generate Full 20-Page {pair.stemA.en} × {pair.stemB.en} Blueprint →
+        </a>
+        <a href="/app/" class="rounded-xl border border-[#242B3A] bg-[#0B0E14] px-4 py-2.5 text-xs text-[#D6D2C7] hover:border-[#D4AF6A]">
+          Open Mobile App View
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <section class="kc-card rounded-2xl p-6 space-y-4">
+      <h2 class="font-editorial text-2xl text-[#F4F1EA]">Frequently Asked Questions</h2>
+      <div class="space-y-4 divide-y divide-[#242B3A]/70">
+        {pair.faqs.map((f) => (
+          <div class="pt-3 first:pt-0 space-y-1.5">
+            <h3 class="text-sm font-semibold text-[#F4F1EA]">{f.q}</h3>
+            <p class="text-xs leading-relaxed text-[#9AA3B5]">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Pairings -->
+    <div class="pt-4 border-t border-[#242B3A] space-y-3">
+      <div class="text-xs font-mono-tech uppercase tracking-wider text-[#9AA3B5]">More {pair.stemA.en} Pairings</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        {related.map((r) => (
+          <a href={`/compatibility/${r.slug}/`} class="kc-card rounded-xl p-3 text-center hover:border-[#D4AF6A]">
+            <div class="font-editorial text-lg text-[#D4AF6A]">{r.stemA.zh} × {r.stemB.zh}</div>
+            <div class="text-[11px] text-[#F4F1EA] mt-0.5">{r.stemB.en}</div>
+            <div class="text-[10px] font-mono-tech text-[#4FA892]">{r.baselineScore}%</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

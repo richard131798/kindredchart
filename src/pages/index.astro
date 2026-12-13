@@ -1,0 +1,1473 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { DAY_MASTER_ARTICLES } from '../lib/bazi-engine';
+
+const productSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: SITE.productName,
+    sku: 'KC-BLUEPRINT-20P',
+    description: SITE.description,
+    image: `${SITE.url}/og-cover.png`,
+    brand: { '@type': 'Brand', name: SITE.name },
+    offers: {
+      '@type': 'Offer',
+      price: SITE.priceUsd.toFixed(2),
+      priceCurrency: 'USD',
+      priceValidUntil: '2027-12-31',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE.url}/`,
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'US',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 14,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/FreeReturn',
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: '0.00', currency: 'USD' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+        },
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.url}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How does Eastern BaZi synastry differ from Western Sun-sign astrology?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Western horoscopes divide humanity into 12 broad Sun signs. Eastern BaZi (Four Pillars of Destiny) maps 518,400 distinct combinations across Year, Month, Day, and Hour pillars, isolating the exact Day Master and Spouse Palace to analyze attachment friction and 90-day timing windows.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What if I do not know my partner’s exact birth time?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Check "I don’t know their birth time" in the calculator. Our astronomical ephemeris switches cleanly to 3-Pillar mode, preserving 100% of their Day Master, Spouse Palace, and seasonal timing transits.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is the $19.99 Blueprint a recurring subscription?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. The 20-Page Relationship & Timing Blueprint is a one-time $19.99 purchase with instant web reading, A4 print-ready PDF export, and a complimentary 15-minute asynchronous coach audit voucher valid for 72 hours.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${SITE.name} — Eastern BaZi Synastry & Relationship Timing Blueprint`}
+  description={SITE.description}
+  pageType="home"
+  jsonLd={productSchema}
+>
+  <!-- Tool-First Obsidian / Celestial Ivory Hero Workbench -->
+  <section data-mf-track="hero" class="relative overflow-hidden border-b border-[#242B3A]">
+    <div class="kc-hero-aura pointer-events-none absolute inset-0"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- LEFT COLUMN: Calculator Input Card (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#D4AF6A]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#4FA892]"></span>
+              <span>Classical Four Pillars · 24 Solar-Term Ephemeris</span>
+            </div>
+            <h1 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal text-[#F4F1EA]">
+              Discover Your Eastern Synastry
+            </h1>
+            <p class="text-sm leading-relaxed text-[#9AA3B5]">
+              Western astrology groups 600 million people into one Sun sign. Eastern BaZi calculates 518,400 unique birth charts to map your exact chemistry, hidden friction triggers, and next 90-day turning point.
+            </p>
+          </div>
+
+          <form id="bazi-form" data-mf-track="tool-workbench" class="kc-card rounded-2xl p-5 space-y-4">
+            <!-- Mode Switcher -->
+            <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-[#0B0E14] p-1 border border-[#242B3A]">
+              <button
+                type="button"
+                id="mode-couple"
+                class="cursor-pointer rounded-lg py-2 text-xs font-semibold tracking-wide transition-colors kc-btn-gold"
+              >
+                Couple Synastry
+              </button>
+              <button
+                type="button"
+                id="mode-solo"
+                class="cursor-pointer rounded-lg py-2 text-xs font-medium text-[#9AA3B5] hover:text-[#F4F1EA] transition-colors"
+              >
+                Solo Blueprint
+              </button>
+            </div>
+
+            <!-- 1-Click Scenario Presets -->
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-mono-tech uppercase tracking-wider text-[#788296]">Try an Example Pairing</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-preset="hotcold" class="preset-chip cursor-pointer rounded-full border border-[#242B3A] bg-[#0B0E14] px-2.5 py-1 text-[11px] text-[#D6D2C7] hover:border-[#D4AF6A]">
+                  Hot &amp; Cold Loop
+                </button>
+                <button type="button" data-preset="power" class="preset-chip cursor-pointer rounded-full border border-[#242B3A] bg-[#0B0E14] px-2.5 py-1 text-[11px] text-[#D6D2C7] hover:border-[#D4AF6A]">
+                  Power Couple
+                </button>
+                <button type="button" data-preset="exback" class="preset-chip cursor-pointer rounded-full border border-[#242B3A] bg-[#0B0E14] px-2.5 py-1 text-[11px] text-[#D6D2C7] hover:border-[#D4AF6A]">
+                  Reconnecting Ex
+                </button>
+              </div>
+            </div>
+
+            <!-- Person A -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-tech uppercase tracking-wider text-[#D4AF6A]">01 · You</span>
+                <label class="flex items-center gap-1.5 text-xs text-[#9AA3B5] cursor-pointer">
+                  <input id="unknown-time-a" name="unknown_time_a" type="checkbox" class="accent-[#D4AF6A] rounded" />
+                  <span>Unknown time</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div id="name-a-wrap">
+                  <label for="name-a" class="block text-[11px] text-[#9AA3B5] mb-1">First Name</label>
+                  <input id="name-a" name="person_a_name" type="text" value="Claire" autocomplete="given-name" class="kc-input ph-no-dead-click w-full min-h-[42px] sm:min-h-0 rounded-lg px-3 py-2 text-base sm:text-xs" />
+                </div>
+                <div id="dob-a-wrap" class="cursor-pointer ph-no-dead-click" title="Click to choose your date of birth">
+                  <label for="dob-a" class="block text-[11px] text-[#9AA3B5] mb-1 cursor-pointer">Date of Birth</label>
+                  <input id="dob-a" name="person_a_dob" type="date" value="1994-05-14" required class="kc-input ph-no-dead-click cursor-pointer w-full min-h-[42px] sm:min-h-0 rounded-lg px-2.5 py-2 text-base sm:text-xs font-mono-tech" />
+                </div>
+                <div id="time-a-wrap" class="relative cursor-pointer ph-no-dead-click" title="Click to enter your birth time">
+                  <label for="time-a" class="block text-[11px] text-[#9AA3B5] mb-1 cursor-pointer">Birth Time</label>
+                  <input id="time-a" name="person_a_birth_time" type="time" value="07:30" class="kc-input ph-no-dead-click cursor-pointer w-full min-h-[42px] sm:min-h-0 rounded-lg px-2.5 py-2 text-base sm:text-xs font-mono-tech disabled:opacity-40 disabled:pointer-events-none" />
+                  <button type="button" id="time-a-hint" class="hidden mt-1 inline-flex items-center gap-1 rounded border border-[#4FA892]/40 bg-[#4FA892]/10 px-2 py-0.5 text-[10px] font-mono-tech text-[#4FA892] hover:bg-[#4FA892]/20 cursor-pointer">3-Pillar · + Add time</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Person B -->
+            <div id="partner-fields" class="space-y-2.5 pt-3.5 border-t border-[#242B3A]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-tech uppercase tracking-wider text-[#4FA892]">02 · Your Partner</span>
+                <label class="flex items-center gap-1.5 text-xs text-[#9AA3B5] cursor-pointer">
+                  <input id="unknown-time-b" name="unknown_time_b" type="checkbox" checked class="accent-[#D4AF6A] rounded" />
+                  <span>I don't know their birth time</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div id="name-b-wrap">
+                  <label for="name-b" class="block text-[11px] text-[#9AA3B5] mb-1">First Name</label>
+                  <input id="name-b" name="person_b_name" type="text" value="Julian" class="kc-input ph-no-dead-click w-full min-h-[42px] sm:min-h-0 rounded-lg px-3 py-2 text-base sm:text-xs" />
+                </div>
+                <div id="dob-b-wrap" class="cursor-pointer ph-no-dead-click" title="Click to choose partner's date of birth">
+                  <label for="dob-b" class="block text-[11px] text-[#9AA3B5] mb-1 cursor-pointer">Date of Birth</label>
+                  <input id="dob-b" name="person_b_dob" type="date" value="1992-11-02" class="kc-input ph-no-dead-click cursor-pointer w-full min-h-[42px] sm:min-h-0 rounded-lg px-2.5 py-2 text-base sm:text-xs font-mono-tech" />
+                </div>
+                <div id="time-b-wrap" class="relative cursor-pointer ph-no-dead-click" title="Click to enter Partner's birth time">
+                  <label for="time-b" class="block text-[11px] text-[#9AA3B5] mb-1 cursor-pointer">Birth Time</label>
+                  <input id="time-b" name="person_b_birth_time" type="time" value="12:00" disabled class="kc-input ph-no-dead-click cursor-pointer w-full min-h-[42px] sm:min-h-0 rounded-lg px-2.5 py-2 text-base sm:text-xs font-mono-tech disabled:opacity-40 disabled:pointer-events-none" />
+                  <button type="button" id="time-b-hint" class="mt-1 inline-flex items-center gap-1 rounded border border-[#4FA892]/40 bg-[#4FA892]/10 px-2 py-0.5 text-[10px] font-mono-tech text-[#4FA892] hover:bg-[#4FA892]/20 cursor-pointer">3-Pillar · + Add time</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Active Input Micro-Hint & Pillar Preview (Immediate DOM feedback on click/focus/change) -->
+            <div
+              id="kc-input-live-hint"
+              aria-live="polite"
+              class="flex items-center justify-between gap-2 rounded-xl border border-[#242B3A] bg-[#0B0E14] px-3 py-2 text-[11px] transition-colors"
+            >
+              <span class="inline-flex items-center gap-1.5 min-w-0 truncate text-[#9AA3B5]">
+                <span id="kc-input-live-dot" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4FA892]"></span>
+                <span id="kc-input-live-text" class="truncate">Tap any birth date or time to update pillars live</span>
+              </span>
+              <span id="kc-input-live-pillar" class="shrink-0 font-mono-tech text-[10px] text-[#D4AF6A]">Live Sync</span>
+            </div>
+
+            <!-- Relationship Stage Selector -->
+            <div class="space-y-2 pt-3 border-t border-[#242B3A]">
+              <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#9AA3B5]">03 · Current Dynamic</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-stage="spark" class="stage-btn cursor-pointer rounded-lg border border-[#242B3A] bg-[#0B0E14] px-2.5 py-1.5 text-[11px] text-[#9AA3B5] hover:text-[#F4F1EA]">
+                  New Spark
+                </button>
+                <button type="button" data-stage="distance" class="stage-btn cursor-pointer rounded-lg border border-[#D4AF6A] bg-[#182030] px-2.5 py-1.5 text-[11px] font-medium text-[#D4AF6A]">
+                  Hot &amp; Cold Distance
+                </button>
+                <button type="button" data-stage="reconnect" class="stage-btn cursor-pointer rounded-lg border border-[#242B3A] bg-[#0B0E14] px-2.5 py-1.5 text-[11px] text-[#9AA3B5] hover:text-[#F4F1EA]">
+                  Trying to Reconnect
+                </button>
+                <button type="button" data-stage="longterm" class="stage-btn cursor-pointer rounded-lg border border-[#242B3A] bg-[#0B0E14] px-2.5 py-1.5 text-[11px] text-[#9AA3B5] hover:text-[#F4F1EA]">
+                  Long-Term / Marriage
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="btn-generate-chart"
+              class="kc-btn-gold w-full cursor-pointer rounded-xl py-3.5 text-xs uppercase tracking-[0.14em]"
+            >
+              Generate Compatibility Chart
+            </button>
+
+            <!-- 1.6s Ephemeris Verification Progress Bar -->
+            <div id="calc-progress" class="hidden rounded-xl border border-[#D4AF6A]/40 bg-[#0B0E14] p-3 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-mono-tech">
+                <span id="calc-step-label" class="text-[#D4AF6A]">Aligning 24 Solar Terms...</span>
+                <span id="calc-step-pct" class="text-[#4FA892]">35%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-[#1C2333] overflow-hidden">
+                <div id="calc-step-bar" class="h-full rounded-full bg-[#D4AF6A] transition-all duration-300" style="width:35%;"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-[#788296] pt-0.5">
+              <span id="form-field-status" aria-live="polite">Private browser calculation · Zero signup</span>
+              <span class="font-mono-tech text-[#4FA892]">Classical Zi-Ping</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT COLUMN: Live Interactive Synastry Result Card (7 cols) -->
+        <div id="result-card" class="lg:col-span-7 kc-card rounded-2xl p-5 sm:p-6 space-y-6">
+          <!-- Headline + Golden Resonance Ring -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#242B3A]">
+            <div class="space-y-1 min-w-0 flex-1">
+              <div id="res-kicker" class="text-[11px] font-mono-tech uppercase tracking-[0.18em] text-[#D4AF6A]">
+                CLAIRE × JULIAN · REPORT #B4821
+              </div>
+              <h2 id="res-headline" class="font-editorial text-2xl sm:text-3xl text-[#F4F1EA] leading-tight">
+                Yang Wood × Yin Water — Nurturing Flow
+              </h2>
+              <p id="res-subheadline" class="text-xs text-[#9AA3B5]">
+                Calculating solar-term pillars...
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <svg width="82" height="82" viewBox="0 0 82 82" aria-label="Resonance Score">
+                <circle cx="41" cy="41" r="35" fill="none" stroke="var(--kc-ring-track, #222938)" stroke-width="4.5" />
+                <circle
+                  id="res-ring"
+                  cx="41"
+                  cy="41"
+                  r="35"
+                  fill="none"
+                  stroke="var(--kc-gold, #D4AF6A)"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  stroke-dasharray="219.9"
+                  stroke-dashoffset="48"
+                  transform="rotate(-90 41 41)"
+                  style="transition: stroke-dashoffset 0.55s ease;"
+                />
+                <text id="res-score" x="41" y="40" text-anchor="middle" fill="var(--kc-ink, #F4F1EA)" font-size="18" font-family="JetBrains Mono, monospace" font-weight="600">
+                  78%
+                </text>
+                <text x="41" y="54" text-anchor="middle" fill="var(--kc-muted, #9AA3B5)" font-size="9" font-family="Inter, sans-serif">
+                  Resonance
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Viral Share Strip (9:16 Story PNG + #c= Bilateral Link) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#242B3A] bg-[#0F141F] px-3.5 py-2.5">
+            <span class="text-[11px] text-[#9AA3B5]">Share this snapshot with your partner or friend:</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="btn-download-story"
+                class="cursor-pointer rounded-lg border border-[#D4AF6A]/50 bg-[#131823] px-3 py-1 text-[11px] font-medium text-[#D4AF6A] hover:bg-[#1B2335] transition-colors"
+              >
+                ↓ Save 9:16 Story Card
+              </button>
+              <button
+                type="button"
+                id="btn-copy-share"
+                class="cursor-pointer rounded-lg border border-[#242B3A] bg-[#131823] px-3 py-1 text-[11px] font-medium text-[#D6D2C7] hover:border-[#4FA892] hover:text-[#4FA892] transition-colors"
+              >
+                Copy Share Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Four Pillars Grid + Free Unlocked Sharp Insight -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-7 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono-tech uppercase tracking-wider text-[#9AA3B5]">Four Pillars (BaZi) Grid</span>
+                <span id="res-dayun" class="text-[11px] font-mono-tech text-[#4FA892]">10-Yr Cycle Active</span>
+              </div>
+              <div id="pillars-grid" class="grid grid-cols-4 gap-2"></div>
+            </div>
+
+            <div class="xl:col-span-5 rounded-xl border-l-2 border-[#4FA892] bg-[#0F141F] p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono-tech uppercase tracking-wider text-[#4FA892]">Synastry Insight</span>
+                <span class="text-[10px] font-mono-tech uppercase text-[#9AA3B5]">Free Preview</span>
+              </div>
+              <p id="res-free-insight" class="text-xs leading-relaxed text-[#D6D2C7]"></p>
+            </div>
+          </div>
+
+          <!-- 5-Elements Balance Chart (Bars + SVG Pentagon Radar) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-4 border-t border-[#242B3A]">
+            <div class="md:col-span-7 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono-tech uppercase tracking-wider text-[#9AA3B5]">5-Elements Balance Chart</span>
+                <span id="res-favorable" class="text-[11px] font-mono-tech text-[#D4AF6A]">Balancing Element: Water</span>
+              </div>
+              <div id="elements-bars" class="space-y-2.5"></div>
+            </div>
+            <div class="md:col-span-5 flex items-center justify-center">
+              <svg id="elements-radar" width="180" height="168" viewBox="0 0 180 168" aria-label="Five Elements Radar Chart"></svg>
+            </div>
+          </div>
+
+          <!-- Locked 70% Glass Teasers + L1 Conversion Box -->
+          <div class="space-y-4 pt-4 border-t border-[#242B3A]">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button
+                type="button"
+                data-open-upgrade-teaser="hidden-fear"
+                class="group cursor-pointer text-left rounded-xl border border-[#242B3A] bg-[#0F141F] p-3.5 space-y-1.5 hover:border-[#D4AF6A]/65 hover:bg-[#141A29] transition-colors"
+              >
+                <div class="flex items-center justify-between gap-1.5 text-xs font-medium text-[#D4AF6A]">
+                  <span class="flex items-center gap-1.5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Their Hidden Fear</span>
+                  </span>
+                  <span class="text-[10px] font-mono-tech text-[#9AA3B5] group-hover:text-[#D4AF6A]">Unlock →</span>
+                </div>
+                <p class="text-[11px] leading-relaxed text-[#9AA3B5] kc-blur-lock">
+                  Hidden emotional dynamics that trigger defensive silence during conflict.
+                </p>
+              </button>
+              <button
+                type="button"
+                data-open-upgrade-teaser="90-day-window"
+                class="group cursor-pointer text-left rounded-xl border border-[#242B3A] bg-[#0F141F] p-3.5 space-y-1.5 hover:border-[#D4AF6A]/65 hover:bg-[#141A29] transition-colors"
+              >
+                <div class="flex items-center justify-between gap-1.5 text-xs font-medium text-[#D4AF6A]">
+                  <span class="flex items-center gap-1.5 min-w-0">
+                    <svg class="shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span id="lock-window-title" class="truncate">Next 90-Day Window</span>
+                  </span>
+                  <span class="shrink-0 text-[10px] font-mono-tech text-[#9AA3B5] group-hover:text-[#D4AF6A]">Unlock →</span>
+                </div>
+                <p class="text-[11px] leading-relaxed text-[#9AA3B5] kc-blur-lock">
+                  Specific Spouse Palace transit dates and pacing strategy for the coming quarter.
+                </p>
+              </button>
+              <button
+                type="button"
+                data-open-upgrade-teaser="breakthrough-scripts"
+                class="group cursor-pointer text-left rounded-xl border border-[#242B3A] bg-[#0F141F] p-3.5 space-y-1.5 hover:border-[#D4AF6A]/65 hover:bg-[#141A29] transition-colors"
+              >
+                <div class="flex items-center justify-between gap-1.5 text-xs font-medium text-[#D4AF6A]">
+                  <span class="flex items-center gap-1.5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Breakthrough Scripts</span>
+                  </span>
+                  <span class="text-[10px] font-mono-tech text-[#9AA3B5] group-hover:text-[#D4AF6A]">Unlock →</span>
+                </div>
+                <p class="text-[11px] leading-relaxed text-[#9AA3B5] kc-blur-lock">
+                  Three exact word-for-word messages calibrated to reopen warmth without pressure.
+                </p>
+              </button>
+            </div>
+
+            <!-- L1 Unlock Box + Order Bump -->
+            <div data-mf-track="pricing-slot" class="kc-card-gold rounded-2xl p-4 sm:p-5 space-y-3.5">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="font-editorial text-lg text-[#F4F1EA]">
+                    Unlock Your 20-Page Relationship &amp; Timing Blueprint
+                  </div>
+                  <p class="text-xs text-[#9AA3B5]">
+                    Instant web reader + print-ready A4 PDF + complimentary 15-min coach audit voucher (72h).
+                  </p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-xs line-through text-[#788296] mr-1.5">$49.00</span>
+                  <span id="l1-price-display" class="font-mono-tech text-xl font-semibold text-[#D4AF6A]">$19.99</span>
+                </div>
+              </div>
+
+              <label class="flex items-start gap-2.5 rounded-xl border border-dashed border-[#D4AF6A]/45 bg-[#0B0E14]/80 p-3 cursor-pointer">
+                <input id="calendar-bump" name="include_calendar_bump" type="checkbox" class="mt-0.5 accent-[#D4AF6A]" />
+                <span class="text-xs leading-snug text-[#D6D2C7]">
+                  <strong class="text-[#D4AF6A]">+ Add 12-Month Love &amp; Energy Calendar (+$9.99)</strong> — Exact High-Resonance &amp; Caution dates for all 12 months ahead (Pages 16–17).
+                </span>
+              </label>
+
+              <div id="paid-banner" class="hidden rounded-xl border border-[#4FA892]/60 bg-[#122621] p-3.5 text-xs text-[#E4F7F1] space-y-1.5">
+                <div class="font-semibold text-[#4FA892]">✓ Payment Received — Blueprint Unlocked</div>
+                <p class="text-[#D6D2C7]">Your 20-Page Eastern Relationship &amp; Timing Blueprint is ready. Open your full reader and A4 PDF export below.</p>
+                <a href="/report/" class="kc-btn-gold inline-block rounded-lg px-4 py-2 text-[11px] uppercase tracking-wider">Open Full 20-Page Blueprint →</a>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  id="btn-open-upgrade-modal"
+                  class="kc-btn-gold flex-1 min-w-[210px] cursor-pointer text-center rounded-xl py-3 px-5 text-xs uppercase tracking-[0.14em]"
+                >
+                  Unlock 20-Page Blueprint — <span id="cta-price-label">$19.99</span>
+                </button>
+                <a
+                  href="/report/?demo=sample"
+                  class="rounded-xl border border-[#242B3A] bg-[#0B0E14] px-4 py-3 text-xs font-medium text-[#D6D2C7] hover:border-[#D4AF6A]/60 hover:text-[#D4AF6A] transition-colors whitespace-nowrap"
+                >
+                  View Editorial Sample →
+                </a>
+              </div>
+
+              <!-- S3 Pure Transactional Free Draft Backup -->
+              <div class="pt-3 border-t border-[#242B3A]/80 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9AA3B5]">
+                  <span>Not ready to unlock yet? Email yourself a free restore link + your 90-day alert date:</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <input id="draft-email-input" name="draft_email" type="email" placeholder="your@email.com (1 transactional email only)" class="kc-input flex-1 min-w-[190px] rounded-lg px-3 py-2 text-xs" />
+                  <button type="button" id="btn-send-draft" class="cursor-pointer rounded-lg border border-[#4FA892]/60 bg-[#131823] px-3.5 py-2 text-xs font-medium text-[#4FA892] hover:bg-[#192825] transition-colors">
+                    Email Free Chart
+                  </button>
+                </div>
+                <div id="draft-email-msg" class="text-[11px] font-mono-tech text-[#9AA3B5]"></div>
+              </div>
+
+              <details class="pt-1 text-xs text-[#9AA3B5]">
+                <summary class="cursor-pointer hover:text-[#D4AF6A] select-none">Already purchased? Unlock with your email or access code</summary>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  <input id="unlock-input" name="unlock_code" type="text" placeholder="Receipt email or unlock code" class="kc-input flex-1 min-w-[180px] rounded-lg px-3 py-2 text-xs" />
+                  <button id="btn-unlock-verify" type="button" class="cursor-pointer rounded-lg border border-[#D4AF6A]/60 bg-[#131823] px-3.5 py-2 text-xs font-medium text-[#D4AF6A] hover:bg-[#1A2233]">
+                    Unlock
+                  </button>
+                </div>
+                <div id="unlock-msg" class="mt-1.5 text-[11px] font-mono-tech"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Spread Showcase + Real-Feel Anonymous Case Studies -->
+  <section class="border-b border-[#242B3A] bg-[#0D1119] py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <img
+            src="/img/blueprint-spread.webp"
+            alt="Kindred Chart 20-page printed editorial relationship and BaZi timing blueprint dossier"
+            width="1200"
+            height="675"
+            loading="lazy"
+            class="w-full rounded-2xl border border-[#242B3A] shadow-2xl object-cover"
+          />
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#D4AF6A]">Editorial Print-Ready Dossier</div>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-[#F4F1EA]">
+            Built Like a Bespoke Relationship Book — Not Generic Horoscope Blurbs
+          </h2>
+          <p class="text-sm leading-relaxed text-[#9AA3B5]">
+            Every unlocked blueprint compiles your deterministic Four Pillars, Spouse Palace interactions, 3 stage-calibrated communication scripts, and 12-month transit calendar into a 20-page reader designed for crisp A4 PDF export or private review with Coach Elena.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="kc-card rounded-xl p-3.5">
+              <div class="font-mono-tech text-lg text-[#D4AF6A]">518,400</div>
+              <div class="text-xs text-[#9AA3B5]">Unique Four-Pillar chart profiles</div>
+            </div>
+            <div class="kc-card rounded-xl p-3.5">
+              <div class="font-mono-tech text-lg text-[#4FA892]">14-Day</div>
+              <div class="text-xs text-[#9AA3B5]">One-time purchase · Refund guarantee</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anonymous Case Breakdowns (Anti-AI Proof) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="kc-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] font-mono-tech">
+            <span class="text-[#D4AF6A]">ANONYMIZED CASE #14 · NYC</span>
+            <span class="text-[#4FA892]">Yang Fire × Yin Water</span>
+          </div>
+          <h3 class="font-editorial text-xl text-[#F4F1EA]">Reversing a 3-Week Silence During an August Spouse Clash</h3>
+          <p class="text-xs leading-relaxed text-[#9AA3B5]">
+            A 32-year-old product designer kept escalating late-night texts whenever her partner went quiet during work crunches. Mapping their Day Branch clash showed a 21-day pressure transit; switching to our 2-line decompression script broke the stalemate within 48 hours.
+          </p>
+        </div>
+        <div class="kc-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] font-mono-tech">
+            <span class="text-[#D4AF6A]">ANONYMIZED CASE #27 · LONDON</span>
+            <span class="text-[#4FA892]">Yin Wood × Yang Metal</span>
+          </div>
+          <h3 class="font-editorial text-xl text-[#F4F1EA]">Spotting Emotional Burnout Before Moving In Together</h3>
+          <p class="text-xs leading-relaxed text-[#9AA3B5]">
+            A Heavenly Stem Combination brought instant devotion, yet her Yin Wood chart silently absorbed every compromise. Using her 12-Month Calendar and 30-Day Private Reset Coaching, the couple established clear weekly boundaries before signing a shared lease.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table + Inside 20-Page Blueprint + FAQ -->
+  <section class="border-b border-[#242B3A] bg-[#0B0E14] py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 kc-card rounded-2xl p-6 space-y-4">
+        <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#4FA892]">Why Eastern Four Pillars</div>
+        <h2 class="font-editorial text-2xl text-[#F4F1EA]">Eastern BaZi Synastry vs. Generic Horoscope Apps</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[#242B3A] text-[11px] font-mono-tech uppercase text-[#9AA3B5]">
+                <th class="py-2.5 pr-3">Dimension</th>
+                <th class="py-2.5 pr-3">Kindred Chart (BaZi)</th>
+                <th class="py-2.5">Generic Astrology Apps</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#242B3A]/60 text-[#D6D2C7]">
+              <tr>
+                <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Chart Precision</td>
+                <td class="py-3 pr-3 text-[#4FA892]">518,400 deterministic Four-Pillar charts</td>
+                <td class="py-3 text-[#9AA3B5]">12 broad Sun-sign buckets</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Conflict Timing</td>
+                <td class="py-3 pr-3 text-[#4FA892]">Exact 90-day &amp; 12-month Spouse Palace transits</td>
+                <td class="py-3 text-[#9AA3B5]">Generic Mercury Retrograde blurbs</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Unknown Partner Time</td>
+                <td class="py-3 pr-3 text-[#4FA892]">Clean 3-Pillar fallback (75% core preserved)</td>
+                <td class="py-3 text-[#9AA3B5]">Guessed Rising sign</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Pricing Model</td>
+                <td class="py-3 pr-3 font-mono-tech text-[#D4AF6A]">$19.99 one-time · zero hidden renewal</td>
+                <td class="py-3 text-[#9AA3B5]">$14.99–$29.99/mo auto-billing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 kc-card rounded-2xl p-6 space-y-4">
+        <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#D4AF6A]">Inside Your 20-Page Blueprint</div>
+        <h2 class="font-editorial text-2xl text-[#F4F1EA]">What Unlocks Instantly</h2>
+        <ul class="space-y-2.5 text-xs leading-relaxed text-[#D6D2C7] list-disc pl-5">
+          <li><strong>Pages 1–5:</strong> Four Pillars verification, both Day Master archetypes, and stress wiring.</li>
+          <li><strong>Pages 6–11:</strong> Five-Element pull balance, Spouse Palace hidden stems, and 3 unspoken fears driving retreat.</li>
+          <li><strong>Pages 12–15:</strong> 3 communication landmines, stage-calibrated scripts, and 10-year Luck Pillar context.</li>
+          <li><strong>Pages 16–18:</strong> 12-month Love &amp; Energy Calendar plus your <strong>72-hour complimentary 15-min coach audit voucher</strong>.</li>
+        </ul>
+        <div data-mf-track="faq" class="pt-2 border-t border-[#242B3A] space-y-2.5 text-xs">
+          <details class="group">
+            <summary class="cursor-pointer font-medium text-[#F4F1EA] hover:text-[#D4AF6A]">Is $19.99 a one-time payment?</summary>
+            <p class="mt-1.5 text-[#9AA3B5] leading-relaxed">Yes — one-time unlock with instant web reader, A4 PDF export, and no recurring charge.</p>
+          </details>
+          <details class="group">
+            <summary class="cursor-pointer font-medium text-[#F4F1EA] hover:text-[#D4AF6A]">What if I don’t know my partner’s birth hour?</summary>
+            <p class="mt-1.5 text-[#9AA3B5] leading-relaxed">Toggle “I don’t know their birth time” to run our accurate 3-Pillar mode covering Day Master and Spouse Palace interactions.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Day Master Love Archetypes Directory -->
+  <section class="py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-7">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#4FA892]">10 Eastern Love Archetypes</div>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-[#F4F1EA]">Explore All 10 BaZi Day Masters in Love</h2>
+        </div>
+        <a href="/insights/" class="text-xs font-medium text-[#D4AF6A] hover:underline">View Full Library →</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        {DAY_MASTER_ARTICLES.map((dm) => (
+          <a href={`/insights/${dm.slug}/`} class="kc-card rounded-xl p-4 space-y-2 group">
+            <div class="flex items-center justify-between">
+              <span class="font-editorial text-2xl text-[#D4AF6A]">{dm.zh}</span>
+              <span class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded bg-[#0B0E14] text-[#9AA3B5] border border-[#242B3A]">
+                {dm.element}
+              </span>
+            </div>
+            <div class="text-sm font-medium text-[#F4F1EA] group-hover:text-[#D4AF6A] transition-colors">
+              {dm.en}
+            </div>
+            <div class="text-[11px] text-[#9AA3B5] leading-snug">{dm.archetype}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- S2 Side-by-Side Unlock Modal -->
+  <div id="upgrade-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-2xl border border-[#D4AF6A]/60 bg-[#0F141F] shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#242B3A] flex items-center justify-between">
+        <div>
+          <div id="modal-report-code" class="text-[10px] font-mono-tech uppercase tracking-widest text-[#D4AF6A]">BLUEPRINT #B4821</div>
+          <h3 class="font-editorial text-xl text-[#F4F1EA]">Unlock Your Complete 20-Page Dossier</h3>
+        </div>
+        <button type="button" id="btn-close-modal" class="cursor-pointer rounded-lg border border-[#242B3A] px-2.5 py-1 text-xs text-[#9AA3B5] hover:text-[#F4F1EA]">
+          ✕
+        </button>
+      </div>
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+        <div class="space-y-3">
+          <img
+            src="/img/blueprint-spread.webp"
+            alt="20-Page Blueprint preview spread"
+            width="600"
+            height="338"
+            class="w-full rounded-xl border border-[#242B3A] object-cover"
+          />
+          <div class="rounded-xl bg-[#0B0E14] border border-[#242B3A] p-3 text-[11px] text-[#9AA3B5] space-y-1">
+            <div class="text-[#4FA892] font-mono-tech uppercase text-[10px]">Risk-Free One-Time Unlock</div>
+            <div>• Instant web reader + clean A4 PDF export</div>
+            <div>• Unlimited edits &amp; re-downloads ($0 extra)</div>
+            <div>• Free 15-min Coach Elena voucher (worth $79)</div>
+            <div>• 14-day technical guarantee · Card / Apple Pay</div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <div id="modal-pair-title" class="font-editorial text-lg text-[#F4F1EA]">Claire × Julian</div>
+            <p class="text-xs text-[#9AA3B5] leading-relaxed">
+              Includes all 20 personalized pages, your 3 stage-calibrated message scripts, 12-month transit warnings, and private voucher activation.
+            </p>
+          </div>
+          <div class="flex items-baseline justify-between border-y border-[#242B3A] py-3">
+            <span class="text-xs text-[#9AA3B5]">One-Time Total</span>
+            <span id="modal-total-price" class="font-mono-tech text-2xl font-semibold text-[#D4AF6A]">$19.99</span>
+          </div>
+          <div id="checkout-unconfigured" class="hidden rounded-xl border border-[#D4AF6A]/45 bg-[#161B26] p-3 text-xs text-[#D6D2C7]">
+            Live checkout is finalizing activation. Meanwhile, inspect our <a href="/report/?demo=sample" class="text-[#D4AF6A] underline">Editorial Sample</a> or reach <a href={`mailto:${SITE.email}`} class="text-[#D4AF6A] underline">{SITE.email}</a>.
+          </div>
+          <a
+            id="btn-checkout-link"
+            href="https://payhip.com/b/Udox3"
+            class="kc-btn-gold block w-full text-center rounded-xl py-3.5 text-xs uppercase tracking-[0.14em]"
+          >
+            Continue to Secure Checkout →
+          </a>
+          <p class="text-[11px] text-center text-[#788296]">Cultural &amp; relationship coaching edition · No auto-renewal</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { calculateSynastry, type BirthInput, type ElementName, type RelationshipStage, type SynastryResult } from '../lib/bazi-engine';
+    import {
+      wireCheckoutLink,
+      consumeHashUnlockCode,
+      verifyUnlockCode,
+      encodeDraftBase64Url,
+      decodeDraftBase64Url,
+      sendDraftEmail,
+      trackEvent,
+    } from '../lib/checkout-client';
+
+    const STORAGE_KEY = 'kc_latest_input_v1';
+    const STORAGE_PROFILES = 'kc_saved_profiles_v1';
+    let mode: 'couple' | 'solo' = 'couple';
+    let stage: RelationshipStage = 'distance';
+    let latestSyn: SynastryResult | null = null;
+    let isHydrated = false;
+
+    function markLivePreviewOnce(meta = '') {
+      try {
+        if (sessionStorage.getItem('_kc_prev_sent') === '1') return;
+        sessionStorage.setItem('_kc_prev_sent', '1');
+      } catch {}
+      trackEvent('preview', meta || mode);
+    }
+
+    async function safeCopyText(text: string): Promise<boolean> {
+      try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch {
+        return false;
+      }
+    }
+
+    const elModeCouple = document.getElementById('mode-couple') as HTMLButtonElement;
+    const elModeSolo = document.getElementById('mode-solo') as HTMLButtonElement;
+    const elPartnerFields = document.getElementById('partner-fields') as HTMLElement;
+    const elUnknownA = document.getElementById('unknown-time-a') as HTMLInputElement;
+    const elUnknownB = document.getElementById('unknown-time-b') as HTMLInputElement;
+    const elTimeA = document.getElementById('time-a') as HTMLInputElement;
+    const elTimeB = document.getElementById('time-b') as HTMLInputElement;
+    const elBump = document.getElementById('calendar-bump') as HTMLInputElement;
+    const elPriceDisplay = document.getElementById('l1-price-display') as HTMLElement;
+    const elCtaPrice = document.getElementById('cta-price-label') as HTMLElement;
+    const elModalPrice = document.getElementById('modal-total-price') as HTMLElement;
+    const elForm = document.getElementById('bazi-form') as HTMLFormElement;
+    const upgradeModal = document.getElementById('upgrade-modal') as HTMLElement;
+
+    const PRESETS: Record<string, { a: BirthInput; b: BirthInput; stage: RelationshipStage }> = {
+      hotcold: {
+        a: { name: 'Claire', date: '1994-05-14', time: '07:30', unknownTime: false },
+        b: { name: 'Julian', date: '1992-11-02', time: '12:00', unknownTime: true },
+        stage: 'distance',
+      },
+      power: {
+        a: { name: 'Maya', date: '1991-03-22', time: '09:15', unknownTime: false },
+        b: { name: 'Daniel', date: '1989-08-19', time: '12:00', unknownTime: true },
+        stage: 'longterm',
+      },
+      exback: {
+        a: { name: 'Hannah', date: '1996-09-08', time: '14:20', unknownTime: false },
+        b: { name: 'Liam', date: '1995-02-14', time: '12:00', unknownTime: true },
+        stage: 'reconnect',
+      },
+    };
+
+    function setStageUI(next: RelationshipStage) {
+      stage = next;
+      document.querySelectorAll('.stage-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-stage') === stage;
+        btn.className = active
+          ? 'stage-btn cursor-pointer rounded-lg border border-[#D4AF6A] bg-[#182030] px-2.5 py-1.5 text-[11px] font-medium text-[#D4AF6A]'
+          : 'stage-btn cursor-pointer rounded-lg border border-[#242B3A] bg-[#0B0E14] px-2.5 py-1.5 text-[11px] text-[#9AA3B5] hover:text-[#F4F1EA]';
+      });
+    }
+
+    function getInputs(): { personA: BirthInput; personB?: BirthInput } {
+      const personA: BirthInput = {
+        name: ((document.getElementById('name-a') as HTMLInputElement).value || 'Claire').trim(),
+        date: (document.getElementById('dob-a') as HTMLInputElement).value || '1994-05-14',
+        time: elTimeA.value || '07:30',
+        unknownTime: elUnknownA.checked,
+        stage,
+      };
+      if (mode === 'solo') return { personA };
+      const personB: BirthInput = {
+        name: ((document.getElementById('name-b') as HTMLInputElement).value || 'Julian').trim(),
+        date: (document.getElementById('dob-b') as HTMLInputElement).value || '1992-11-02',
+        time: elTimeB.value || '12:00',
+        unknownTime: elUnknownB.checked,
+        stage,
+      };
+      return { personA, personB };
+    }
+
+    function renderRadar(elements: Record<ElementName, number>) {
+      const svg = document.getElementById('elements-radar');
+      if (!svg) return;
+      const order: ElementName[] = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+      const cx = 90;
+      const cy = 86;
+      const maxR = 54;
+      const angles = order.map((_, i) => -Math.PI / 2 + (i * 2 * Math.PI) / 5);
+      const gridPolys = [0.33, 0.66, 1].map((scale) => {
+        const pts = angles.map((a) => `${(cx + Math.cos(a) * maxR * scale).toFixed(1)},${(cy + Math.sin(a) * maxR * scale).toFixed(1)}`).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="var(--kc-border, #242B3A)" stroke-width="1" />`;
+      });
+      const axes = angles.map((a) => `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * maxR).toFixed(1)}" y2="${(cy + Math.sin(a) * maxR).toFixed(1)}" stroke="var(--kc-border, #242B3A)" stroke-width="1" />`);
+      const dataPts = order
+        .map((el, i) => {
+          const r = (Math.max(18, elements[el]) / 100) * maxR;
+          return `${(cx + Math.cos(angles[i]) * r).toFixed(1)},${(cy + Math.sin(angles[i]) * r).toFixed(1)}`;
+        })
+        .join(' ');
+      const labels = order.map((el, i) => `<text x="${(cx + Math.cos(angles[i]) * (maxR + 17)).toFixed(1)}" y="${(cy + Math.sin(angles[i]) * (maxR + 14) + 3).toFixed(1)}" text-anchor="middle" fill="var(--kc-muted, #9AA3B5)" font-size="10" font-family="Inter, sans-serif">${el}</text>`);
+      svg.innerHTML = [...gridPolys, ...axes, `<polygon points="${dataPts}" fill="var(--kc-radar-fill, rgba(212,175,106,0.28))" stroke="var(--kc-gold, #D4AF6A)" stroke-width="1.75" />`, ...labels].join('');
+    }
+
+    function renderResult() {
+      const { personA, personB } = getInputs();
+      const syn = calculateSynastry(personA, personB);
+      latestSyn = syn;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ mode, stage, personA, personB, includeCalendarBump: elBump.checked }));
+        const existing = JSON.parse(localStorage.getItem(STORAGE_PROFILES) || '[]');
+        if (personB) {
+          const key = `${personA.name}|${personB.name}|${personB.date}`;
+          const filtered = existing.filter((x: any) => x.key !== key).slice(0, 4);
+          filtered.unshift({ key, personA, personB, score: syn.resonanceScore, label: `${personA.name} & ${personB.name}` });
+          localStorage.setItem(STORAGE_PROFILES, JSON.stringify(filtered));
+        }
+      } catch {}
+
+      const pairLabel = `${personA.name.toUpperCase()}${personB ? ` × ${personB.name.toUpperCase()}` : ''}`;
+      (document.getElementById('res-kicker') as HTMLElement).textContent = `${pairLabel} · REPORT #${syn.reportCode}`;
+      (document.getElementById('res-headline') as HTMLElement).textContent = syn.pairHeadline;
+      (document.getElementById('res-subheadline') as HTMLElement).textContent = syn.pairSubheadline;
+      (document.getElementById('res-score') as HTMLElement).textContent = `${syn.resonanceScore}%`;
+      (document.getElementById('res-ring') as HTMLElement).setAttribute('stroke-dashoffset', (219.9 * (1 - syn.resonanceScore / 100)).toFixed(1));
+      (document.getElementById('res-free-insight') as HTMLElement).textContent = syn.freeInsight;
+      (document.getElementById('res-favorable') as HTMLElement).textContent = `Balancing Element: ${syn.personA.favorableElement}`;
+      (document.getElementById('res-dayun') as HTMLElement).textContent = syn.personA.currentDaYun
+        ? `10-Yr Cycle: ${syn.personA.currentDaYun.ganZhi} (${syn.personA.currentDaYun.element})`
+        : 'Solar-Term Verified';
+      (document.getElementById('lock-window-title') as HTMLElement).textContent = `Alert: ${syn.turningPointWindow.windowLabel}`;
+      (document.getElementById('modal-report-code') as HTMLElement).textContent = `BLUEPRINT #${syn.reportCode}`;
+      (document.getElementById('modal-pair-title') as HTMLElement).textContent = syn.pairHeadline;
+      const elLivePillarBadge = document.getElementById('kc-input-live-pillar');
+      if (elLivePillarBadge) {
+        const dayPillarA = syn.personA.pillars.find((p) => p.label === 'Day');
+        const dayPillarB = syn.personB?.pillars.find((p) => p.label === 'Day');
+        elLivePillarBadge.textContent = dayPillarB
+          ? `${dayPillarA?.ganZhi || ''} × ${dayPillarB.ganZhi}`
+          : `${dayPillarA?.ganZhi || ''} · ${syn.personA.dayMaster.en}`;
+      }
+
+      (document.getElementById('pillars-grid') as HTMLElement).innerHTML = syn.personA.pillars
+        .map((p) => {
+          const isDay = p.label === 'Day';
+          return `
+            <div class="rounded-xl p-2.5 text-center border ${isDay ? 'border-[#D4AF6A] bg-[#182030]' : 'border-[#242B3A] bg-[#0F141F]'}">
+              <div class="text-[10px] font-mono-tech uppercase ${isDay ? 'text-[#D4AF6A]' : 'text-[#9AA3B5]'}">${p.label}</div>
+              <div class="font-editorial text-xl my-1 text-[#F4F1EA]">${p.isUnknown ? '—' : p.ganZhi}</div>
+              <div class="text-[10px] text-[#D6D2C7] truncate">${p.stemEn}</div>
+              <div class="text-[9px] font-mono-tech mt-0.5 ${isDay ? 'text-[#4FA892]' : 'text-[#788296]'}">${p.domain}</div>
+            </div>`;
+        })
+        .join('');
+
+      const barColors: Record<ElementName, string> = {
+        Wood: 'var(--kc-el-wood, #4FA892)',
+        Fire: 'var(--kc-el-fire, #D4AF6A)',
+        Earth: 'var(--kc-el-earth, #B8894A)',
+        Metal: 'var(--kc-el-metal, #A8B2C4)',
+        Water: 'var(--kc-el-water, #5C88B5)',
+      };
+      (document.getElementById('elements-bars') as HTMLElement).innerHTML = (['Wood', 'Fire', 'Earth', 'Metal', 'Water'] as ElementName[])
+        .map((el) => {
+          const val = syn.combinedElements[el];
+          return `
+            <div class="flex items-center gap-3 text-xs">
+              <span class="w-12 text-[#9AA3B5]">${el}</span>
+              <div class="flex-1 h-2 rounded-full bg-[#1C2333] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${val}%; background:${barColors[el]};"></div>
+              </div>
+              <span class="w-9 text-right font-mono-tech text-[11px] text-[#D6D2C7]">${val}%</span>
+            </div>`;
+        })
+        .join('');
+
+      renderRadar(syn.combinedElements);
+      if (isHydrated) markLivePreviewOnce(mode);
+    }
+
+    // 1.6s Ceremonial Ephemeris Verification Bar
+    function runCeremonialCalculation() {
+      const box = document.getElementById('calc-progress');
+      const label = document.getElementById('calc-step-label');
+      const pct = document.getElementById('calc-step-pct');
+      const bar = document.getElementById('calc-step-bar') as HTMLElement | null;
+      if (!box || !label || !pct || !bar) {
+        renderResult();
+        return;
+      }
+      box.classList.remove('hidden');
+      const steps = [
+        { t: 'Aligning 24 Solar Terms...', p: '34%', d: 0 },
+        { t: 'Mapping Day Master & Spouse Palace...', p: '72%', d: 520 },
+        { t: 'Scanning 90-Day Relationship Transits...', p: '100%', d: 1050 },
+      ];
+      steps.forEach((s) => {
+        setTimeout(() => {
+          label.textContent = s.t;
+          pct.textContent = s.p;
+          bar.style.width = s.p;
+        }, s.d);
+      });
+      setTimeout(() => {
+        renderResult();
+        trackEvent('preview_download', mode);
+        box.classList.add('hidden');
+        if (window.innerWidth < 1024) {
+          document.getElementById('result-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 1550);
+    }
+
+    // Viral 9:16 Story Card PNG Generator (Theme-Aware: Obsidian Dark / Celestial Ivory Light)
+    function downloadStoryCard() {
+      if (!latestSyn) return;
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const pal = isLight
+        ? {
+            bg: '#FAF7F0',
+            glow0: 'rgba(154,116,44,0.16)',
+            glow1: 'rgba(250,247,240,0)',
+            frame: 'rgba(154,116,44,0.45)',
+            gold: '#7C5B1B',
+            goldRing: '#9A742C',
+            ink: '#161B26',
+            inkSoft: '#434C5E',
+            muted: '#647082',
+            jade: '#156F5B',
+            ringTrack: '#E5DCCA',
+            cardBg: '#FFFFFF',
+            cardBorder: 'rgba(154,116,44,0.28)',
+          }
+        : {
+            bg: '#0B0E14',
+            glow0: 'rgba(212,175,106,0.22)',
+            glow1: 'rgba(11,14,20,0)',
+            frame: 'rgba(212,175,106,0.4)',
+            gold: '#D4AF6A',
+            goldRing: '#D4AF6A',
+            ink: '#F4F1EA',
+            inkSoft: '#D6D2C7',
+            muted: '#9AA3B5',
+            jade: '#4FA892',
+            ringTrack: '#222938',
+            cardBg: '#131823',
+            cardBorder: '#242B3A',
+          };
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1920;
+      const ctx = c.getContext('2d');
+      if (!ctx) return;
+
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+      const grad = ctx.createRadialGradient(540, 620, 60, 540, 620, 650);
+      grad.addColorStop(0, pal.glow0);
+      grad.addColorStop(1, pal.glow1);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.strokeStyle = pal.frame;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(56, 56, 968, 1808);
+
+      ctx.fillStyle = pal.gold;
+      ctx.font = '600 28px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('KINDRED CHART · EASTERN SYNASTRY', 540, 150);
+
+      const title = latestSyn.personB
+        ? `${latestSyn.personA.input.name} × ${latestSyn.personB.input.name}`
+        : latestSyn.personA.input.name;
+      ctx.fillStyle = pal.ink;
+      ctx.font = '400 76px Georgia, serif';
+      ctx.fillText(title, 540, 290);
+
+      ctx.fillStyle = pal.jade;
+      ctx.font = '500 32px monospace';
+      ctx.fillText(latestSyn.pairHeadline.slice(0, 42), 540, 360);
+
+      // Ring
+      ctx.beginPath();
+      ctx.arc(540, 660, 210, 0, Math.PI * 2);
+      ctx.strokeStyle = pal.ringTrack;
+      ctx.lineWidth = 18;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(540, 660, 210, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * latestSyn.resonanceScore) / 100);
+      ctx.strokeStyle = pal.goldRing;
+      ctx.lineWidth = 18;
+      ctx.stroke();
+
+      ctx.fillStyle = pal.ink;
+      ctx.font = '700 112px monospace';
+      ctx.fillText(`${latestSyn.resonanceScore}%`, 540, 690);
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 30px sans-serif';
+      ctx.fillText('RESONANCE INDEX', 540, 750);
+
+      // Pillars Strip
+      const pillars = latestSyn.personA.pillars;
+      pillars.forEach((p, idx) => {
+        const x = 155 + idx * 215;
+        ctx.fillStyle = pal.cardBg;
+        ctx.fillRect(x, 960, 185, 195);
+        ctx.strokeStyle = p.label === 'Day' ? pal.goldRing : pal.cardBorder;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, 960, 185, 195);
+        ctx.fillStyle = p.label === 'Day' ? pal.gold : pal.muted;
+        ctx.font = '600 22px monospace';
+        ctx.fillText(p.label.toUpperCase(), x + 92, 1008);
+        ctx.fillStyle = pal.ink;
+        ctx.font = '400 54px Georgia, serif';
+        ctx.fillText(p.isUnknown ? '—' : p.ganZhi, x + 92, 1080);
+        ctx.fillStyle = pal.jade;
+        ctx.font = '400 20px sans-serif';
+        ctx.fillText(p.domain, x + 92, 1130);
+      });
+
+      // Insight Quote Wrap
+      ctx.fillStyle = pal.inkSoft;
+      ctx.font = '400 34px Georgia, serif';
+      const words = latestSyn.freeInsight.slice(0, 220).split(' ');
+      let line = '';
+      let y = 1270;
+      for (const w of words) {
+        const test = line + w + ' ';
+        if (ctx.measureText(test).width > 860) {
+          ctx.fillText(line.trim(), 540, y);
+          line = w + ' ';
+          y += 50;
+          if (y > 1580) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line.trim() && y <= 1580) ctx.fillText(line.trim() + '...', 540, y);
+
+      ctx.fillStyle = pal.gold;
+      ctx.font = '600 28px monospace';
+      ctx.fillText(`NEXT ALERT WINDOW: ${latestSyn.turningPointWindow.windowLabel.toUpperCase()}`, 540, 1690);
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 26px monospace';
+      ctx.fillText('Check yours free at kindredchart.com', 540, 1790);
+
+      const link = document.createElement('a');
+      link.download = `kindred-chart-${latestSyn.reportCode}.png`;
+      link.href = c.toDataURL('image/png');
+      link.click();
+      trackEvent('story_card_download', latestSyn.reportCode);
+    }
+
+    function updatePricing() {
+      const total = elBump.checked ? '$29.98' : '$19.99';
+      elPriceDisplay.textContent = total;
+      elCtaPrice.textContent = total;
+      elModalPrice.textContent = total;
+      renderResult();
+    }
+
+    elModeCouple.addEventListener('click', () => {
+      mode = 'couple';
+      elPartnerFields.classList.remove('hidden');
+      elModeCouple.className = 'cursor-pointer rounded-lg py-2 text-xs font-semibold tracking-wide transition-colors kc-btn-gold';
+      elModeSolo.className = 'cursor-pointer rounded-lg py-2 text-xs font-medium text-[#9AA3B5] hover:text-[#F4F1EA] transition-colors';
+      renderResult();
+    });
+    elModeSolo.addEventListener('click', () => {
+      mode = 'solo';
+      elPartnerFields.classList.add('hidden');
+      elModeSolo.className = 'cursor-pointer rounded-lg py-2 text-xs font-semibold tracking-wide transition-colors kc-btn-gold';
+      elModeCouple.className = 'cursor-pointer rounded-lg py-2 text-xs font-medium text-[#9AA3B5] hover:text-[#F4F1EA] transition-colors';
+      renderResult();
+    });
+
+    document.querySelectorAll('.stage-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setStageUI((btn.getAttribute('data-stage') as RelationshipStage) || 'distance');
+        renderResult();
+      });
+    });
+
+    document.querySelectorAll('.preset-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.getAttribute('data-preset') || 'hotcold'];
+        if (!p) return;
+        mode = 'couple';
+        elPartnerFields.classList.remove('hidden');
+        (document.getElementById('name-a') as HTMLInputElement).value = p.a.name;
+        (document.getElementById('dob-a') as HTMLInputElement).value = p.a.date;
+        elTimeA.value = p.a.time || '07:30';
+        elUnknownA.checked = Boolean(p.a.unknownTime);
+        elTimeA.disabled = elUnknownA.checked;
+        (document.getElementById('name-b') as HTMLInputElement).value = p.b.name;
+        (document.getElementById('dob-b') as HTMLInputElement).value = p.b.date;
+        elUnknownB.checked = Boolean(p.b.unknownTime);
+        elTimeB.disabled = elUnknownB.checked;
+        syncTimeHints();
+        setStageUI(p.stage);
+        runCeremonialCalculation();
+      });
+    });
+
+    const elTimeAHint = document.getElementById('time-a-hint');
+    const elTimeBHint = document.getElementById('time-b-hint');
+    function syncTimeHints() {
+      if (elTimeAHint) {
+        elTimeAHint.classList.toggle('hidden', !elUnknownA.checked);
+        elTimeAHint.classList.toggle('block', elUnknownA.checked);
+      }
+      if (elTimeBHint) {
+        elTimeBHint.classList.toggle('hidden', !elUnknownB.checked);
+        elTimeBHint.classList.toggle('block', elUnknownB.checked);
+      }
+    }
+
+    elUnknownA.addEventListener('change', () => {
+      elTimeA.disabled = elUnknownA.checked;
+      syncTimeHints();
+      renderResult();
+    });
+    elUnknownB.addEventListener('change', () => {
+      elTimeB.disabled = elUnknownB.checked;
+      syncTimeHints();
+      renderResult();
+    });
+
+    // Zero dead-click input UX (Desktop + Mobile Safari):
+    // 1. Synchronously mutates visible live micro-hint + field status + active ring on pointerdown/click/focus/input so every interaction produces unmistakable immediate DOM feedback.
+    // 2. Clicking a disabled Birth Time wrapper or "+ Add time" button auto-unchecks "Unknown time", enables input, focuses & opens native picker cleanly.
+    // 3. Invokes native showPicker?.() inside try/catch on click for desktop/wrapper clicks without interfering with Mobile Safari native tap-to-open sheets.
+    const DEFAULT_PRESET_NAMES = new Set(['Claire', 'Julian', 'Maya', 'Daniel', 'Hannah', 'Liam']);
+    const elFieldStatus = document.getElementById('form-field-status');
+    const elLiveHintBox = document.getElementById('kc-input-live-hint');
+    const elLiveHintDot = document.getElementById('kc-input-live-dot');
+    const elLiveHintText = document.getElementById('kc-input-live-text');
+    const elLiveHintPillar = document.getElementById('kc-input-live-pillar');
+    const DEFAULT_FIELD_STATUS = 'Private browser calculation · Zero signup';
+    const DEFAULT_LIVE_HINT = 'Tap any birth date or time to update pillars live';
+    const FIELD_STATUS_LABELS: Record<string, string> = {
+      'name-a': 'Editing your first name · updates chart live',
+      'dob-a': 'Choosing your birth date · updates Year/Month/Day pillars',
+      'time-a': 'Choosing your birth time · refines Hour Pillar',
+      'name-b': 'Editing partner name · updates chart live',
+      'dob-b': 'Choosing partner birth date · updates Spouse Palace synastry',
+      'time-b': 'Choosing partner birth time · unlocks 4-Pillar precision',
+    };
+    const isCoarsePointer = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+    let touchSeq = 0;
+
+    const describeActivePillar = (inpId: string): string => {
+      if (!latestSyn) return 'Live Sync';
+      const isPartner = inpId.endsWith('-b');
+      const chart = isPartner ? latestSyn.personB : latestSyn.personA;
+      if (!chart) return 'Live Sync';
+      const dayP = chart.pillars.find((p) => p.label === 'Day');
+      const hourP = chart.pillars.find((p) => p.label === 'Hour');
+      if (inpId.startsWith('time-')) {
+        return hourP && !hourP.isUnknown ? `Hour: ${hourP.ganZhi}` : '3-Pillar Mode';
+      }
+      return dayP ? `Day: ${dayP.ganZhi} (${chart.dayMaster.en})` : 'Live Sync';
+    };
+
+    const markFieldActive = (inp: HTMLInputElement | null, modeTag: 'editing' | 'updated' = 'editing') => {
+      if (!inp) return;
+      touchSeq += 1;
+      const seqStr = String(touchSeq);
+      document.querySelectorAll('#bazi-form [data-kc-active]').forEach((node) => {
+        node.removeAttribute('data-kc-active');
+      });
+      inp.setAttribute('data-kc-active', '1');
+      inp.setAttribute('data-kc-touch-seq', seqStr);
+      inp.parentElement?.setAttribute('data-kc-active', '1');
+      const labelTxt = FIELD_STATUS_LABELS[inp.id] || DEFAULT_FIELD_STATUS;
+      if (elFieldStatus) {
+        elFieldStatus.setAttribute('data-kc-seq', seqStr);
+        elFieldStatus.textContent = modeTag === 'updated' ? `✓ Updated · ${labelTxt}` : labelTxt;
+        elFieldStatus.classList.add('text-[#D4AF6A]');
+      }
+      if (elLiveHintBox) {
+        elLiveHintBox.setAttribute('data-kc-seq', seqStr);
+        elLiveHintBox.classList.remove('border-[#242B3A]');
+        elLiveHintBox.classList.add('border-[#D4AF6A]/60');
+      }
+      if (elLiveHintDot) {
+        elLiveHintDot.classList.remove('bg-[#4FA892]');
+        elLiveHintDot.classList.add('bg-[#D4AF6A]');
+      }
+      if (elLiveHintText) {
+        elLiveHintText.textContent = modeTag === 'updated' ? `✓ Live chart synced (${inp.value || 'active'})` : labelTxt;
+        elLiveHintText.classList.remove('text-[#9AA3B5]');
+        elLiveHintText.classList.add('text-[#F4F1EA]');
+      }
+      if (elLiveHintPillar) {
+        elLiveHintPillar.textContent = describeActivePillar(inp.id);
+      }
+    };
+
+    const clearFieldStatus = () => {
+      if (elFieldStatus) {
+        elFieldStatus.textContent = DEFAULT_FIELD_STATUS;
+        elFieldStatus.classList.remove('text-[#D4AF6A]');
+      }
+      if (elLiveHintBox) {
+        elLiveHintBox.classList.remove('border-[#D4AF6A]/60');
+        elLiveHintBox.classList.add('border-[#242B3A]');
+      }
+      if (elLiveHintDot) {
+        elLiveHintDot.classList.remove('bg-[#D4AF6A]');
+        elLiveHintDot.classList.add('bg-[#4FA892]');
+      }
+      if (elLiveHintText) {
+        elLiveHintText.textContent = DEFAULT_LIVE_HINT;
+        elLiveHintText.classList.remove('text-[#F4F1EA]');
+        elLiveHintText.classList.add('text-[#9AA3B5]');
+      }
+    };
+
+    const openPickerSafe = (inp: HTMLInputElement | null, invokeShowPicker = true) => {
+      if (!inp || inp.disabled) return;
+      markFieldActive(inp, 'editing');
+      try { inp.focus(); } catch {}
+      if (invokeShowPicker) {
+        try {
+          if (typeof (inp as any).showPicker === 'function') (inp as any).showPicker();
+        } catch {}
+      }
+    };
+
+    ['name-a', 'name-b'].forEach((id) => {
+      const el = document.getElementById(id) as HTMLInputElement | null;
+      if (!el) return;
+      el.addEventListener('pointerdown', () => markFieldActive(el, 'editing'));
+      el.addEventListener('click', () => {
+        markFieldActive(el, 'editing');
+        if (DEFAULT_PRESET_NAMES.has(el.value.trim())) {
+          try { el.select(); } catch {}
+        }
+      });
+      el.addEventListener('focus', () => markFieldActive(el, 'editing'));
+      el.addEventListener('input', () => {
+        renderResult();
+        markFieldActive(el, 'updated');
+      });
+      el.addEventListener('blur', clearFieldStatus);
+      el.addEventListener('change', () => {
+        renderResult();
+        markFieldActive(el, 'updated');
+      });
+    });
+
+    [
+      { wrapId: 'dob-a-wrap', inputId: 'dob-a' },
+      { wrapId: 'dob-b-wrap', inputId: 'dob-b' },
+    ].forEach(({ wrapId, inputId }) => {
+      const wrap = document.getElementById(wrapId);
+      const el = document.getElementById(inputId) as HTMLInputElement | null;
+      if (!el) return;
+      el.addEventListener('pointerdown', () => markFieldActive(el, 'editing'));
+      el.addEventListener('click', () => {
+        // Synchronously update DOM feedback before opening native date picker
+        openPickerSafe(el, !isCoarsePointer);
+      });
+      el.addEventListener('focus', () => markFieldActive(el, 'editing'));
+      el.addEventListener('input', () => {
+        if (el.value) {
+          renderResult();
+          markFieldActive(el, 'updated');
+        }
+      });
+      el.addEventListener('blur', clearFieldStatus);
+      el.addEventListener('change', () => {
+        renderResult();
+        markFieldActive(el, 'updated');
+      });
+      wrap?.addEventListener('click', (e) => {
+        if (e.target === wrap) openPickerSafe(el, true);
+      });
+    });
+
+    [
+      { wrapId: 'time-a-wrap', input: elTimeA, unknown: elUnknownA },
+      { wrapId: 'time-b-wrap', input: elTimeB, unknown: elUnknownB },
+    ].forEach(({ wrapId, input, unknown }) => {
+      const wrap = document.getElementById(wrapId);
+      input.addEventListener('pointerdown', () => markFieldActive(input, 'editing'));
+      input.addEventListener('click', () => {
+        openPickerSafe(input, !isCoarsePointer);
+      });
+      input.addEventListener('focus', () => markFieldActive(input, 'editing'));
+      input.addEventListener('input', () => {
+        if (input.value) {
+          renderResult();
+          markFieldActive(input, 'updated');
+        }
+      });
+      input.addEventListener('blur', clearFieldStatus);
+      input.addEventListener('change', () => {
+        renderResult();
+        markFieldActive(input, 'updated');
+      });
+      wrap?.addEventListener('click', (e) => {
+        if (unknown.checked || input.disabled) {
+          unknown.checked = false;
+          input.disabled = false;
+          syncTimeHints();
+          renderResult();
+          openPickerSafe(input, !isCoarsePointer);
+        } else if (e.target === wrap) {
+          openPickerSafe(input, true);
+        }
+      });
+    });
+    elBump.addEventListener('change', updatePricing);
+    elForm.addEventListener('submit', (e) => { e.preventDefault(); runCeremonialCalculation(); });
+
+    document.getElementById('btn-download-story')?.addEventListener('click', downloadStoryCard);
+
+    document.getElementById('btn-copy-share')?.addEventListener('click', async () => {
+      const state = { mode, stage, ...getInputs() };
+      const token = encodeDraftBase64Url(state);
+      const url = `${location.origin}/#c=${token}`;
+      const btn = document.getElementById('btn-copy-share');
+      const ok = await safeCopyText(url);
+      if (btn) btn.textContent = ok ? '✓ Share Link Copied' : 'Copied';
+      setTimeout(() => { if (btn) btn.textContent = 'Copy Share Link'; }, 2200);
+      trackEvent('share_link_copied', mode);
+    });
+
+    // S2 Upgrade Modal open/close (main CTA + locked teaser cards)
+    const openUpgradeModal = (source: string) => {
+      upgradeModal.classList.remove('hidden');
+      trackEvent('upgrade_modal_shown', `${source}:${elBump.checked ? 'blueprint+calendar' : 'blueprint'}`);
+    };
+    document.getElementById('btn-open-upgrade-modal')?.addEventListener('click', () => {
+      openUpgradeModal('cta');
+    });
+    document.querySelectorAll('[data-open-upgrade-teaser]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const teaser = btn.getAttribute('data-open-upgrade-teaser') || 'teaser';
+        openUpgradeModal(`teaser_${teaser}`);
+      });
+    });
+    document.getElementById('btn-close-modal')?.addEventListener('click', () => upgradeModal.classList.add('hidden'));
+    upgradeModal.addEventListener('click', (e) => {
+      if (e.target === upgradeModal) upgradeModal.classList.add('hidden');
+    });
+
+    // S3 Transactional Draft Email Backup
+    document.getElementById('btn-send-draft')?.addEventListener('click', async () => {
+      const emailInput = document.getElementById('draft-email-input') as HTMLInputElement;
+      const msgEl = document.getElementById('draft-email-msg');
+      if (!emailInput || !msgEl) return;
+      msgEl.textContent = 'Sending transactional restore link...';
+      const { personA, personB } = getInputs();
+      const res = await sendDraftEmail({
+        email: emailInput.value,
+        draftTitle: `${personA.name}${personB ? ` & ${personB.name}` : ''} Eastern Synastry Chart`,
+        draftState: { mode, stage, personA, personB },
+      });
+      msgEl.textContent = res.ok
+        ? '✓ Restore link sent! Check your inbox for your chart & 90-day alert.'
+        : res.error || 'Could not send email right now — your chart stays saved in this browser.';
+    });
+
+    // Hydrate from #c= or #draft= share link or localStorage
+    function hydrateFromState(saved: any) {
+      if (!saved?.personA?.date) return;
+      if (saved.mode === 'solo') {
+        mode = 'solo';
+        elPartnerFields.classList.add('hidden');
+      }
+      if (saved.stage) setStageUI(saved.stage);
+      (document.getElementById('name-a') as HTMLInputElement).value = saved.personA.name || 'Claire';
+      (document.getElementById('dob-a') as HTMLInputElement).value = saved.personA.date;
+      if (saved.personA.time) elTimeA.value = saved.personA.time;
+      elUnknownA.checked = Boolean(saved.personA.unknownTime);
+      elTimeA.disabled = elUnknownA.checked;
+      if (saved.personB?.date) {
+        (document.getElementById('name-b') as HTMLInputElement).value = saved.personB.name || 'Julian';
+        (document.getElementById('dob-b') as HTMLInputElement).value = saved.personB.date;
+        if (saved.personB.time) elTimeB.value = saved.personB.time;
+        elUnknownB.checked = Boolean(saved.personB.unknownTime);
+        elTimeB.disabled = elUnknownB.checked;
+      }
+      syncTimeHints();
+      if (saved.includeCalendarBump) {
+        elBump.checked = true;
+        elPriceDisplay.textContent = '$29.98';
+        elCtaPrice.textContent = '$29.98';
+        elModalPrice.textContent = '$29.98';
+      }
+    }
+
+    const shareMatch = (location.hash || '').match(/(?:c|draft)=([A-Za-z0-9_-]+)/);
+    if (shareMatch?.[1]) {
+      const decoded = decodeDraftBase64Url(shareMatch[1]);
+      if (decoded) hydrateFromState(decoded);
+    } else {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved) hydrateFromState(saved);
+      } catch {}
+    }
+
+    syncTimeHints();
+    renderResult();
+    isHydrated = true;
+
+    // Standardized MoneyFactory P0 live checkout CTA + unlock flow
+    wireCheckoutLink(document.getElementById('btn-checkout-link') as HTMLAnchorElement | null, {
+      unconfiguredEl: document.getElementById('checkout-unconfigured'),
+      getMeta: () => (elBump.checked ? 'blueprint+calendar' : 'blueprint'),
+    });
+
+    const paidBanner = document.getElementById('paid-banner');
+    const urlParams = new URLSearchParams(location.search);
+    if (urlParams.get('paid') === '1') {
+      paidBanner?.classList.remove('hidden');
+      trackEvent('payment_return', 'paid=1');
+    }
+
+    const hashCode = consumeHashUnlockCode();
+    if (hashCode) {
+      verifyUnlockCode(hashCode).then((res) => {
+        if (res.unlocked) paidBanner?.classList.remove('hidden');
+      });
+    }
+
+    const unlockBtn = document.getElementById('btn-unlock-verify') as HTMLButtonElement | null;
+    const unlockInput = document.getElementById('unlock-input') as HTMLInputElement | null;
+    const unlockMsg = document.getElementById('unlock-msg');
+    unlockBtn?.addEventListener('click', async () => {
+      if (!unlockInput) return;
+      if (unlockMsg) unlockMsg.textContent = 'Verifying...';
+      const res = await verifyUnlockCode(unlockInput.value);
+      if (res.unlocked) {
+        if (unlockMsg) unlockMsg.textContent = '✓ Unlocked! Redirecting to your 20-Page Blueprint...';
+        paidBanner?.classList.remove('hidden');
+        setTimeout(() => { location.href = '/report/'; }, 600);
+      } else if (unlockMsg) {
+        unlockMsg.textContent = res.error || 'Code or email not found yet.';
+      }
+    });
+  </script>
+</BaseLayout>

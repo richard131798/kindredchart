@@ -1,0 +1,23 @@
+{
+  "manifest": "<local-path>",
+  "site": "kindredchart",
+  "platform": "pinterest",
+  "updatedAt": "2026-12-08T08:31:11.633Z",
+  "completedIds": [
+    "pin-pair-jia-ji",
+    "pin-pair-yi-geng",
+    "pin-pair-bing-xin",
+    "pin-pair-ding-ren",
+    "pin-pair-wu-gui",
+    "pin-pair-jia-bing",
+    "pin-pair-yi-gui",
+    "pin-pair-geng-ren",
+    "pin-pair-xin-gui",
+    "pin-pair-bing-wu",
+    "pin-pair-ding-ji",
+    "pin-pair-jia-geng",
+    "pin-pair-wu-jia",
+    "pin-pair-bing-ren",
+    "pin-pair-coaching"
+  ]
+}

@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How does the complimentary 15-minute Blueprint audit work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Every $19.99 Blueprint includes a 72-hour voucher code (#BXXXX) on Page 18. Send your voucher code and a short summary of your current relationship question to receive a tailored asynchronous voice or written review from a Senior Coach.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How fast are responses during 30-Day Private Reset Coaching?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Coaching clients receive asynchronous WhatsApp or In-App feedback within 24 business hours, including 2 structured text-thread reviews per week aligned with your active Spouse Palace transit dates.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Private Relationship Coaching — ${SITE.name}`}
+  description="1-on-1 Eastern BaZi synastry advisory and 30-day private relationship reset coaching."
+  pageType="coaching"
+  jsonLd={faqSchema}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-12">
+      <div class="max-w-3xl space-y-4">
+        <div class="text-[11px] font-mono-tech uppercase tracking-[0.22em] text-[#D4AF6A]">
+          Private Advisory · L2 Coaching Desk
+        </div>
+        <h1 class="font-editorial text-3xl sm:text-5xl text-[#F4F1EA] leading-tight">
+          Charts Map the Weather. Private Coaching Helps You Steer Every Conversation.
+        </h1>
+        <p class="text-sm leading-relaxed text-[#9AA3B5]">
+          If you unlocked a 20-Page Blueprint, you already hold a complimentary 15-minute asynchronous text/voice audit voucher (valid 72 hours). Share your report code below to review your exact situation before committing to any coaching package.
+        </p>
+      </div>
+
+      <!-- Authentic Coach Profile Card -->
+      <div class="kc-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        <img
+          src="/img/coach-elena.webp"
+          alt="Elena Lin — Lead Eastern Synastry and Relationship Coach"
+          width="144"
+          height="144"
+          class="h-28 w-28 sm:h-32 sm:w-32 rounded-2xl border border-[#D4AF6A]/45 object-cover shrink-0 shadow-lg"
+        />
+        <div class="space-y-2.5 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+            <h2 class="font-editorial text-2xl text-[#F4F1EA]">Elena Lin</h2>
+            <span class="rounded-full border border-[#4FA892]/50 bg-[#131823] px-2.5 py-0.5 text-[10px] font-mono-tech text-[#4FA892]">
+              Lead BaZi &amp; Relationship Coach
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#D6D2C7]">
+            Trained in classical Zi-Ping Four Pillars analysis and modern attachment communication frameworks, Elena helps founders, creatives, and busy professionals translate timing pressure into calm, dignified conversations—without generic fortune-telling clichés.
+          </p>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-4 text-[11px] font-mono-tech text-[#9AA3B5]">
+            <span>• 10+ years Zi-Ping study</span>
+            <span>• English &amp; Mandarin</span>
+            <span>• Async 24h SLA</span>
+          </div>
+        </div>
+      </div>
+
+    <!-- 3 Coaching Tiers -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="kc-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono-tech uppercase text-[#4FA892]">Tier 01 · Single Strategy Audit</div>
+          <h2 class="font-editorial text-2xl text-[#F4F1EA]">Deep Relationship Audit</h2>
+          <div class="font-mono-tech text-3xl font-semibold text-[#D4AF6A]">$199</div>
+          <p class="text-xs leading-relaxed text-[#9AA3B5]">
+            Ideal when you need immediate clarity on a stalled connection, recent silence, or an upcoming turning-point month.
+          </p>
+          <ul class="space-y-2 pt-2 text-xs text-[#D6D2C7]">
+            <li>• Senior coach review of both Four Pillars charts</li>
+            <li>• Analysis of up to 3 recent message threads</li>
+            <li>• Custom 5-script communication playbook</li>
+            <li>• 45-min async voice &amp; written breakdown</li>
+          </ul>
+        </div>
+        <a href="#claim-audit" class="block w-full text-center rounded-xl border border-[#D4AF6A]/60 py-2.5 text-xs font-medium text-[#D4AF6A] hover:bg-[#1A2233] transition-colors">
+          Start with Free 15-Min Audit
+        </a>
+      </div>
+
+      <div class="kc-card-gold rounded-2xl p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono-tech uppercase text-[#D4AF6A]">Most Chosen · Tier 02</span>
+            <span class="rounded-full bg-[#D4AF6A]/20 px-2.5 py-0.5 text-[10px] font-mono-tech text-[#D4AF6A]">30 Days</span>
+          </div>
+          <h2 class="font-editorial text-2xl text-[#F4F1EA]">30-Day Private Reset Coaching</h2>
+          <div class="font-mono-tech text-3xl font-semibold text-[#D4AF6A]">$399</div>
+          <p class="text-xs leading-relaxed text-[#D6D2C7]">
+            Hands-on pacing through an active Spouse Palace clash or reconnection window so you never self-sabotage under anxiety.
+          </p>
+          <ul class="space-y-2 pt-2 text-xs text-[#F4F1EA]">
+            <li>• Private WhatsApp / In-App async coach channel</li>
+            <li>• 2× weekly real text-thread reviews &amp; rewrites</li>
+            <li>• Weekly elemental timing &amp; boundary check-ins</li>
+            <li>• Full 20-Page Blueprint + 12-Month Calendar included</li>
+          </ul>
+        </div>
+        <a href="#claim-audit" class="kc-btn-gold block w-full text-center rounded-xl py-3 text-xs uppercase tracking-wider">
+          Claim 15-Min Audit &amp; Apply
+        </a>
+      </div>
+
+      <div class="kc-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="text-[11px] font-mono-tech uppercase text-[#9AA3B5]">Tier 03 · 90-Day Concierge</div>
+          <h2 class="font-editorial text-2xl text-[#F4F1EA]">Annual Life &amp; Love Advisory</h2>
+          <div class="font-mono-tech text-3xl font-semibold text-[#D4AF6A]">$799</div>
+          <p class="text-xs leading-relaxed text-[#9AA3B5]">
+            Comprehensive 90-day partnership, career transition, and annual timing advisory for founders, executives, and complex transitions.
+          </p>
+          <ul class="space-y-2 pt-2 text-xs text-[#D6D2C7]">
+            <li>• Priority 90-day async coach access</li>
+            <li>• Full 10-year Luck Pillar &amp; annual decision map</li>
+            <li>• Up to 3 partner or business synastry comparisons</li>
+            <li>• Monthly strategy voice briefings</li>
+          </ul>
+        </div>
+        <a href="#claim-audit" class="block w-full text-center rounded-xl border border-[#242B3A] py-2.5 text-xs font-medium text-[#D6D2C7] hover:border-[#D4AF6A]/60 hover:text-[#D4AF6A] transition-colors">
+          Request Advisory Slot
+        </a>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Comparison Table & Internal Navigation -->
+    <div class="kc-card rounded-2xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-editorial text-2xl text-[#F4F1EA]">Compare Private Advisory Packages</h2>
+        <div class="flex flex-wrap gap-3 text-xs text-[#9AA3B5]">
+          <a href="/" class="hover:text-[#D4AF6A]">Free Synastry Tool</a>
+          <span>·</span>
+          <a href="/insights/" class="hover:text-[#D4AF6A]">10 Day Masters</a>
+          <span>·</span>
+          <a href="/app/" class="hover:text-[#D4AF6A]">iOS Companion App</a>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[#242B3A] text-[11px] font-mono-tech uppercase text-[#9AA3B5]">
+              <th class="py-2.5 pr-3">Deliverable</th>
+              <th class="py-2.5 pr-3">Deep Audit ($199)</th>
+              <th class="py-2.5 pr-3 text-[#D4AF6A]">30-Day Reset ($399)</th>
+              <th class="py-2.5">90-Day Advisory ($799)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#242B3A]/60 text-[#D6D2C7]">
+            <tr>
+              <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Turnaround SLA</td>
+              <td class="py-3 pr-3 font-mono-tech">48 hours</td>
+              <td class="py-3 pr-3 font-mono-tech text-[#4FA892]">24 hours (30 days)</td>
+              <td class="py-3 font-mono-tech">Priority 12–24 hours</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Real Message Reviews</td>
+              <td class="py-3 pr-3">Up to 3 threads</td>
+              <td class="py-3 pr-3 text-[#F4F1EA]">2× weekly (8 reviews)</td>
+              <td class="py-3">Unlimited (90 days)</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-3 font-medium text-[#F4F1EA]">Charts Analyzed</td>
+              <td class="py-3 pr-3">1 couple pair</td>
+              <td class="py-3 pr-3">1 couple + 12-mo calendar</td>
+              <td class="py-3">Up to 3 partner/career charts</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-3 font-medium text-[#F4F1EA]">20-Page PDF Blueprint</td>
+              <td class="py-3 pr-3">Included</td>
+              <td class="py-3 pr-3 text-[#4FA892]">Included + Calendar</td>
+              <td class="py-3 text-[#4FA892]">Included + 10-Yr Map</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Free 15-Min Voucher Activation Box -->
+    <div id="claim-audit" class="kc-card-gold rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 space-y-3">
+        <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#4FA892]">Complimentary Voucher Activation</div>
+        <h2 class="font-editorial text-2xl text-[#F4F1EA]">Activate Your 15-Min Free Audit</h2>
+        <p class="text-xs leading-relaxed text-[#D6D2C7]">
+          Enter your Report Code and brief context. We prepare a ready-to-send concierge message for WhatsApp or email so your Senior Coach sees your exact Four Pillars immediately.
+        </p>
+        <p class="text-[11px] text-[#9AA3B5]">
+          Coaching &amp; cultural astrology education only. We do not guarantee specific romantic outcomes or replace licensed therapy.
+        </p>
+      </div>
+
+      <form id="audit-form" class="lg:col-span-7 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="voucher-code" class="block text-[11px] text-[#9AA3B5] mb-1">Report Voucher Code</label>
+            <input id="voucher-code" type="text" value="B4821" class="kc-input w-full rounded-lg px-3 py-2 text-xs font-mono-tech" />
+          </div>
+          <div>
+            <label for="audit-tier" class="block text-[11px] text-[#9AA3B5] mb-1">Interested Support Level</label>
+            <select id="audit-tier" class="kc-input w-full rounded-lg px-3 py-2 text-xs">
+              <option value="15-Min Free Audit First">Free 15-Min Blueprint Audit First</option>
+              <option value="$199 Deep Relationship Audit">$199 Deep Relationship Audit</option>
+              <option value="$399 30-Day Private Reset Coaching">$399 30-Day Private Reset Coaching</option>
+              <option value="$799 90-Day Advisory">$799 90-Day Annual Advisory</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="audit-note" class="block text-[11px] text-[#9AA3B5] mb-1">What is the #1 question on your mind right now?</label>
+          <textarea
+            id="audit-note"
+            rows="3"
+            placeholder="Share 2–3 sentences about the dynamic or timing decision you want clarity on..."
+            class="kc-input w-full rounded-lg px-3 py-2 text-xs"
+          ></textarea>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button type="submit" class="kc-btn-gold cursor-pointer rounded-xl px-5 py-2.5 text-xs uppercase tracking-wider">
+            Generate Concierge Intro Message
+          </button>
+          <span id="audit-feedback" class="text-xs font-mono-tech text-[#4FA892]"></span>
+        </div>
+        <div id="audit-output" class="hidden rounded-xl border border-[#242B3A] bg-[#0B0E14] p-4 space-y-3">
+          <div class="text-[10px] font-mono-tech uppercase text-[#D4AF6A]">Ready to Send on WhatsApp or Email</div>
+          <pre id="audit-msg-text" class="whitespace-pre-wrap text-xs text-[#D6D2C7] font-sans"></pre>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a id="btn-wa-direct" href={SITE.whatsappConciergeUrl} target="_blank" rel="noopener noreferrer" class="kc-btn-gold rounded-lg px-4 py-2 text-xs uppercase tracking-wider">
+              Open WhatsApp Concierge →
+            </a>
+            <a id="btn-mailto-direct" href={`mailto:${SITE.email}`} class="rounded-lg border border-[#242B3A] bg-[#131823] px-4 py-2 text-xs text-[#D6D2C7] hover:border-[#D4AF6A]">
+              Send via Email Instead
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script define:vars={{ waBase: SITE.whatsappConciergeUrl, supportEmail: SITE.email }}>
+    const params = new URLSearchParams(location.search);
+    const vInput = document.getElementById('voucher-code');
+    if (params.get('voucher') && vInput) vInput.value = params.get('voucher').replace(/^#/, '');
+
+    document.getElementById('audit-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = (vInput?.value || 'B4821').replace(/^#/, '').trim();
+      const tier = document.getElementById('audit-tier')?.value || '15-Min Free Audit';
+      const note = document.getElementById('audit-note')?.value.trim() || 'Looking for clarity on our next 90-day timing window.';
+      const msg = `Hi Coach Elena,\n\nI’d like to activate my complimentary 15-min Blueprint Audit.\n• Report Code: #${code}\n• Interest: ${tier}\n• Key Question: ${note}\n\nThank you!`;
+      const out = document.getElementById('audit-output');
+      const pre = document.getElementById('audit-msg-text');
+      const fb = document.getElementById('audit-feedback');
+      const waLink = document.getElementById('btn-wa-direct');
+      const mailLink = document.getElementById('btn-mailto-direct');
+      if (pre) pre.textContent = msg;
+      if (waLink) waLink.setAttribute('href', `${waBase}?text=${encodeURIComponent(msg)}`);
+      if (mailLink) mailLink.setAttribute('href', `mailto:${supportEmail}?subject=${encodeURIComponent(`Blueprint Audit Voucher #${code}`)}&body=${encodeURIComponent(msg)}`);
+      out?.classList.remove('hidden');
+      const fallbackCopy = (val) => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, val.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch {
+          return false;
+        }
+      };
+      const copyPromise = (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function')
+        ? navigator.clipboard.writeText(msg).then(() => true).catch(() => fallbackCopy(msg))
+        : Promise.resolve(fallbackCopy(msg));
+      copyPromise.then((copied) => {
+        if (fb) fb.textContent = copied ? '✓ Copied to clipboard — tap WhatsApp below' : '✓ Ready to send below';
+      });
+    });
+  </script>
+</BaseLayout>

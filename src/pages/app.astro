@@ -1,0 +1,496 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`Mobile App — ${SITE.name}`}
+  description="Kindred Chart iOS & PWA Companion App: Daily elemental clarity ring, multi-partner BaZi synastry, 20-page blueprint vault, and private relationship coaching."
+  pageType="app"
+  hideChrome={true}
+  noindex={true}
+>
+  <div class="min-h-screen bg-[#07090D] flex flex-col items-center justify-center sm:py-6 sm:px-4">
+    <!-- Top Desktop Utility Strip (hidden on actual mobile/Capacitor native screen) -->
+    <div class="hidden sm:flex w-full max-w-[420px] items-center justify-between mb-3 px-1 text-xs text-[#9AA3B5]">
+      <a href="/" class="hover:text-[#D4AF6A] transition-colors">← Back to Web Workbench</a>
+      <span class="font-mono-tech text-[11px] text-[#4FA892]">PWA / Capacitor iOS Shell</span>
+    </div>
+
+    <!-- Responsive Mobile App Viewport (Fullscreen on phone/Capacitor; sleek iPhone frame on Desktop) -->
+    <div
+      class="w-full sm:w-[412px] min-h-screen sm:min-h-[820px] sm:max-h-[860px] bg-[#0B0E14] sm:rounded-[44px] sm:border-[6px] sm:border-[#1E2433] sm:shadow-2xl flex flex-col overflow-hidden relative"
+    >
+      <!-- Mobile App Top Bar -->
+      <header class="pt-safe px-5 py-3.5 flex items-center justify-between border-b border-[#242B3A]/70 bg-[#0B0E14]/95 backdrop-blur">
+        <div class="flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="11.5" stroke="var(--kc-gold, #D4AF6A)" stroke-width="1.5" />
+            <circle cx="14" cy="14" r="3" fill="var(--kc-gold, #D4AF6A)" />
+          </svg>
+          <span class="font-editorial text-xs tracking-[0.2em] uppercase text-[#F4F1EA]">{SITE.name}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="kc-theme-toggle kc-theme-toggle--compact"
+            data-theme-toggle
+            aria-label="Toggle Celestial Ivory light and Obsidian dark theme"
+            aria-pressed="false"
+            title="Switch theme"
+          >
+            <svg data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span data-theme-label>Light</span>
+          </button>
+          <span id="app-daymaster-pill" class="rounded-full border border-[#242B3A] bg-[#131823] px-2.5 py-0.5 text-[11px] font-mono-tech text-[#D4AF6A]">
+            Yang Fire
+          </span>
+        </div>
+      </header>
+
+      <!-- Scrollable Tab Body -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <!-- TAB 1: TODAY -->
+        <section id="panel-today" class="space-y-4">
+          <div>
+            <div id="today-date" class="text-[11px] font-mono-tech uppercase tracking-wider text-[#9AA3B5]">Today</div>
+            <h1 id="today-greeting" class="font-editorial text-2xl text-[#F4F1EA] mt-0.5">Good Evening, Claire</h1>
+          </div>
+
+          <!-- Daily Clarity Celestial Ring -->
+          <div class="kc-card rounded-2xl p-5 flex flex-col items-center text-center space-y-3">
+            <svg width="164" height="164" viewBox="0 0 164 164" aria-label="Daily Clarity Gauge">
+              <circle cx="82" cy="82" r="72" fill="none" stroke="var(--kc-ring-track, #1E2534)" stroke-width="2" stroke-dasharray="3 4" />
+              <circle cx="82" cy="82" r="62" fill="none" stroke="var(--kc-ring-track, #1E2534)" stroke-width="6" />
+              <circle
+                id="today-ring"
+                cx="82"
+                cy="82"
+                r="62"
+                fill="none"
+                stroke="var(--kc-gold, #D4AF6A)"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="389.5"
+                stroke-dashoffset="54"
+                transform="rotate(-90 82 82)"
+              />
+              <text x="82" y="70" text-anchor="middle" fill="var(--kc-muted, #9AA3B5)" font-size="11" font-family="Inter, sans-serif">Today’s Clarity</text>
+              <text id="today-score" x="82" y="96" text-anchor="middle" fill="var(--kc-ink, #F4F1EA)" font-size="28" font-family="JetBrains Mono, monospace" font-weight="600">86</text>
+              <text id="today-element" x="82" y="114" text-anchor="middle" fill="var(--kc-jade, #4FA892)" font-size="10" font-family="JetBrains Mono, monospace">Water · 癸卯</text>
+            </svg>
+            <div class="space-y-1">
+              <div id="today-headline" class="font-editorial text-lg text-[#F4F1EA]">High-Resonance Window</div>
+              <p id="today-summary" class="text-xs leading-relaxed text-[#9AA3B5]"></p>
+            </div>
+          </div>
+
+          <!-- 90-Day Relationship Window Alert -->
+          <div class="rounded-2xl border-l-2 border-[#D4AF6A] bg-[#141A26] p-4 space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-wider">
+              <span class="text-[#D4AF6A]">90-Day Relationship Window Alert</span>
+              <span id="alert-risk" class="text-[#4FA892]">Active</span>
+            </div>
+            <div id="alert-window" class="text-sm font-medium text-[#F4F1EA]">Spouse Palace Transit</div>
+            <p id="alert-desc" class="text-xs leading-relaxed text-[#9AA3B5]"></p>
+            <button
+              type="button"
+              data-jump-tab="coach"
+              class="cursor-pointer pt-1 text-xs font-medium text-[#D4AF6A] hover:underline"
+            >
+              Ask Coach Elena about this window →
+            </button>
+          </div>
+
+          <!-- Communication Guardrails -->
+          <div class="kc-card rounded-2xl p-4 space-y-2.5">
+            <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#9AA3B5]">Today’s Communication Guardrails</div>
+            <div id="today-guardrails" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: SYNASTRY -->
+        <section id="panel-synastry" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#D4AF6A]">Couple Synastry</div>
+              <h2 id="app-syn-names" class="font-editorial text-2xl text-[#F4F1EA]">Claire &amp; Julian</h2>
+            </div>
+            <span id="app-syn-score" class="rounded-full kc-btn-gold px-3 py-1 text-xs font-mono-tech">78%</span>
+          </div>
+
+          <!-- Saved Profiles Switcher -->
+          <div id="saved-profiles-bar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+          <!-- 4 Pillars Row -->
+          <div id="app-pillars" class="grid grid-cols-4 gap-2"></div>
+
+          <!-- 5-Element Balance -->
+          <div class="kc-card rounded-2xl p-4 space-y-2.5">
+            <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#9AA3B5]">5-Elements Balance</div>
+            <div id="app-elements" class="space-y-2"></div>
+          </div>
+
+          <!-- Free Insight Card -->
+          <div class="kc-card rounded-2xl p-4 space-y-1.5">
+            <div class="text-xs font-medium text-[#4FA892]">Why Stress Creates Distance Between You</div>
+            <p id="app-syn-insight" class="text-xs leading-relaxed text-[#D6D2C7]"></p>
+          </div>
+
+          <!-- Locked Script CTA -->
+          <div class="kc-card-gold rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold text-[#F4F1EA]">Exact 3-Step Reconnection Script</div>
+              <div class="text-[11px] text-[#9AA3B5]">Full 20-Page Blueprint + 12-Month Calendar</div>
+            </div>
+            <a href="/report/" class="kc-btn-gold rounded-xl px-3.5 py-2 text-xs font-mono-tech shrink-0">$19.99</a>
+          </div>
+
+          <a href="/" class="block text-center text-xs text-[#9AA3B5] hover:text-[#D4AF6A] py-1">
+            + Add or edit partner birth date
+          </a>
+        </section>
+
+        <!-- TAB 3: BLUEPRINT -->
+        <section id="panel-blueprint" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <div id="bp-code" class="text-[11px] font-mono-tech uppercase tracking-wider text-[#D4AF6A]">Report #B4821</div>
+              <h2 class="font-editorial text-2xl text-[#F4F1EA]">Your 20-Page Vault</h2>
+            </div>
+            <a href="/report/" class="rounded-lg border border-[#4FA892]/50 bg-[#131823] px-2.5 py-1 text-[11px] font-mono-tech text-[#4FA892]">
+              Export PDF
+            </a>
+          </div>
+
+          <div class="space-y-2.5">
+            <a href="/report/#page-2" class="kc-card rounded-xl p-3.5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-medium text-[#F4F1EA]">Ch. 1–3 · Day Master &amp; Stress Wiring</div>
+                <div class="text-[11px] text-[#9AA3B5]">Pages 1–5 · Solar-term verified</div>
+              </div>
+              <span class="text-xs text-[#4FA892]">Open →</span>
+            </a>
+            <a href="/report/#page-8" class="kc-card rounded-xl p-3.5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-medium text-[#F4F1EA]">Ch. 4–6 · Spouse Palace &amp; Hidden Fears</div>
+                <div class="text-[11px] text-[#9AA3B5]">Pages 6–11 · Structural synastry</div>
+              </div>
+              <span class="text-xs text-[#4FA892]">Open →</span>
+            </a>
+            <a href="/report/#page-13" class="kc-card rounded-xl p-3.5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-medium text-[#F4F1EA]">Ch. 7–9 · Reconnection Scripts &amp; 12-Month Calendar</div>
+                <div class="text-[11px] text-[#9AA3B5]">Pages 12–17 · Actionable timing</div>
+              </div>
+              <span class="text-xs text-[#4FA892]">Open →</span>
+            </a>
+          </div>
+
+          <!-- Embedded Page 18 Voucher Hook -->
+          <div class="kc-card-gold rounded-2xl p-4 space-y-2.5">
+            <div class="text-[10px] font-mono-tech uppercase tracking-wider text-[#D4AF6A]">Page 18 · Personal Turning-Point Voucher</div>
+            <div class="font-editorial text-lg text-[#F4F1EA]">15-Min Private Coach Audit Included</div>
+            <p class="text-xs leading-relaxed text-[#D6D2C7]">
+              Algorithms map your transit dates, not your exact message history. Activate your complimentary 15-minute review within 72 hours.
+            </p>
+            <button
+              type="button"
+              data-jump-tab="coach"
+              class="kc-btn-gold w-full cursor-pointer rounded-xl py-2.5 text-xs uppercase tracking-wider"
+            >
+              Claim Voucher in Coach Tab →
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 4: COACH (L2 HIGH-TICKET CONVERSION) -->
+        <section id="panel-coach" class="hidden space-y-4">
+          <div class="flex items-center gap-3 pb-3 border-b border-[#242B3A]">
+            <img
+              src="/img/coach-elena.webp"
+              alt="Elena Lin — Senior BaZi and Relationship Coach"
+              width="48"
+              height="48"
+              class="h-12 w-12 rounded-full border border-[#D4AF6A]/60 object-cover shrink-0"
+            />
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-editorial text-lg text-[#F4F1EA]">Elena Lin</h2>
+                <span class="text-[10px] font-mono-tech text-[#4FA892]">● Available</span>
+              </div>
+              <div class="text-xs text-[#9AA3B5]">Lead BaZi &amp; Relationship Coach</div>
+            </div>
+          </div>
+
+          <!-- Concierge Message + Voice Waveform -->
+          <div class="kc-card rounded-2xl rounded-tl-sm p-4 space-y-3">
+            <p id="coach-personal-msg" class="text-xs leading-relaxed text-[#D6D2C7]">
+              I reviewed your chart and upcoming Spouse Palace transit. Before you send an emotional text this week, listen to this quick strategy note:
+            </p>
+            <div class="flex items-center gap-3 rounded-xl bg-[#0B0E14] p-2.5 border border-[#242B3A]">
+              <button
+                type="button"
+                id="btn-play-voice"
+                class="h-8 w-8 rounded-full kc-btn-gold flex items-center justify-center text-xs cursor-pointer shrink-0"
+                aria-label="Preview voice note"
+              >
+                ▶
+              </button>
+              <div class="flex-1 flex items-center gap-1 h-5">
+                <span class="w-1 h-2 rounded bg-[#D4AF6A]"></span>
+                <span class="w-1 h-4 rounded bg-[#D4AF6A]"></span>
+                <span class="w-1 h-5 rounded bg-[#D4AF6A]"></span>
+                <span class="w-1 h-3 rounded bg-[#D4AF6A]"></span>
+                <span class="w-1 h-4 rounded bg-[#4FA892]"></span>
+                <span class="w-1 h-2 rounded bg-[#4FA892]"></span>
+                <span class="w-1 h-5 rounded bg-[#4FA892]"></span>
+                <span class="w-1 h-3 rounded bg-[#4FA892]"></span>
+                <span class="w-1 h-2 rounded bg-[#3A4254]"></span>
+                <span class="w-1 h-4 rounded bg-[#3A4254]"></span>
+                <span class="w-1 h-2 rounded bg-[#3A4254]"></span>
+              </div>
+              <span id="voice-status" class="font-mono-tech text-[11px] text-[#9AA3B5]">0:45</span>
+            </div>
+          </div>
+
+          <!-- L2 High-Ticket Tiers -->
+          <div class="space-y-2.5">
+            <div class="kc-card rounded-xl p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-semibold text-[#F4F1EA]">Deep Audit &amp; Custom Script Pack</div>
+                <div class="text-[11px] text-[#9AA3B5]">1v1 dossier review + tailored message playbook</div>
+              </div>
+              <span class="font-mono-tech text-sm font-semibold text-[#D4AF6A]">$199</span>
+            </div>
+
+            <div class="kc-card-gold rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono-tech uppercase tracking-wider text-[#D4AF6A]">Most Chosen · 30-Day Support</span>
+                <span class="font-mono-tech text-lg font-semibold text-[#D4AF6A]">$399</span>
+              </div>
+              <div class="font-editorial text-lg text-[#F4F1EA]">30-Day Private Reset Coaching</div>
+              <p class="text-xs leading-relaxed text-[#D6D2C7]">
+                Asynchronous WhatsApp coaching, 2× weekly text-thread breakdowns, and timing-aligned pacing through your active transit window.
+              </p>
+              <a
+                href="/coaching/"
+                class="kc-btn-gold block w-full text-center rounded-xl py-2.5 text-xs uppercase tracking-wider"
+              >
+                Book 15-Min Free Audit First
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Native-Style 4-Tab Bottom Navigation Bar -->
+      <nav aria-label="App Tabs" class="pb-safe px-3 pt-2.5 border-t border-[#242B3A] bg-[#080B10] grid grid-cols-4 gap-1">
+        <button type="button" data-tab="today" class="app-tab cursor-pointer flex flex-col items-center gap-1 py-1.5 text-[11px] font-medium text-[#D4AF6A]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Today</span>
+        </button>
+        <button type="button" data-tab="synastry" class="app-tab cursor-pointer flex flex-col items-center gap-1 py-1.5 text-[11px] font-medium text-[#9AA3B5]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>
+          <span>Synastry</span>
+        </button>
+        <button type="button" data-tab="blueprint" class="app-tab cursor-pointer flex flex-col items-center gap-1 py-1.5 text-[11px] font-medium text-[#9AA3B5]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          <span>Blueprint</span>
+        </button>
+        <button type="button" data-tab="coach" class="app-tab cursor-pointer flex flex-col items-center gap-1 py-1.5 text-[11px] font-medium text-[#9AA3B5]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/></svg>
+          <span>Coach</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    import { calculateDailyEnergy, calculateSynastry, type BirthInput, type ElementName } from '../lib/bazi-engine';
+
+    const STORAGE_KEY = 'kc_latest_input_v1';
+    const STORAGE_PROFILES = 'kc_saved_profiles_v1';
+
+    let activeState: { personA: BirthInput; personB?: BirthInput } = {
+      personA: { name: 'Claire', date: '1994-05-14', time: '07:30', unknownTime: false },
+      personB: { name: 'Julian', date: '1992-11-02', unknownTime: true },
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved?.personA?.date) {
+        activeState = { personA: saved.personA, personB: saved.mode === 'solo' ? undefined : saved.personB };
+      }
+    } catch {}
+
+    function setTab(tabName: string) {
+      ['today', 'synastry', 'blueprint', 'coach'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.app-tab').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('text-[#D4AF6A]', isCurrent);
+        btn.classList.toggle('text-[#9AA3B5]', !isCurrent);
+      });
+    }
+
+    function renderApp() {
+      const syn = calculateSynastry(activeState.personA, activeState.personB);
+      const daily = calculateDailyEnergy(syn.personA);
+
+      const pill = document.getElementById('app-daymaster-pill');
+      if (pill) pill.textContent = syn.personA.dayMaster.en;
+
+      const tDate = document.getElementById('today-date');
+      const tGreet = document.getElementById('today-greeting');
+      const tScore = document.getElementById('today-score');
+      const tEl = document.getElementById('today-element');
+      const tRing = document.getElementById('today-ring');
+      const tHead = document.getElementById('today-headline');
+      const tSum = document.getElementById('today-summary');
+      const tGuards = document.getElementById('today-guardrails');
+
+      if (tDate) tDate.textContent = daily.dateLabel;
+      if (tGreet) tGreet.textContent = `Good Evening, ${syn.personA.input.name || 'Friend'}`;
+      if (tScore) tScore.textContent = String(daily.clarityScore);
+      if (tEl) tEl.textContent = `${daily.dayElement} · ${daily.dayGanZhi}`;
+      if (tRing) tRing.setAttribute('stroke-dashoffset', (389.5 * (1 - daily.clarityScore / 100)).toFixed(1));
+      if (tHead) tHead.textContent = daily.headline;
+      if (tSum) tSum.textContent = daily.summary;
+      if (tGuards) {
+        tGuards.innerHTML = daily.guardrails
+          .map(
+            (g) => `
+            <div class="flex items-start gap-2.5 text-xs ${g.ok ? 'text-[#D6D2C7]' : 'text-[#9AA3B5]'}">
+              <span class="mt-0.5 h-4 w-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${
+                g.ok ? 'bg-[#1D352E] text-[#4FA892]' : 'bg-[#2C2024] text-[#D98686]'
+              }">${g.ok ? '✓' : '×'}</span>
+              <span>${g.text}</span>
+            </div>`
+          )
+          .join('');
+      }
+
+      const alertWin = document.getElementById('alert-window');
+      const alertDesc = document.getElementById('alert-desc');
+      const alertRisk = document.getElementById('alert-risk');
+      if (alertWin) alertWin.textContent = `${syn.turningPointWindow.windowLabel} · ${syn.turningPointWindow.trigger}`;
+      if (alertDesc) alertDesc.textContent = syn.turningPointWindow.preview;
+      if (alertRisk) alertRisk.textContent = syn.turningPointWindow.riskLevel;
+
+      // Synastry Tab
+      const synNames = document.getElementById('app-syn-names');
+      const synScore = document.getElementById('app-syn-score');
+      const synInsight = document.getElementById('app-syn-insight');
+      if (synNames) synNames.textContent = syn.personB ? `${syn.personA.input.name} & ${syn.personB.input.name}` : syn.personA.input.name;
+      if (synScore) synScore.textContent = `${syn.resonanceScore}% Match`;
+      if (synInsight) synInsight.textContent = syn.freeInsight;
+
+      const appPillars = document.getElementById('app-pillars');
+      if (appPillars) {
+        appPillars.innerHTML = syn.personA.pillars
+          .map((p) => {
+            const isDay = p.label === 'Day';
+            return `
+              <div class="rounded-xl p-2 text-center border ${isDay ? 'border-[#D4AF6A] bg-[#182030]' : 'border-[#242B3A] bg-[#131823]'}">
+                <div class="text-[10px] font-mono-tech ${isDay ? 'text-[#D4AF6A]' : 'text-[#9AA3B5]'}">${p.label}</div>
+                <div class="font-editorial text-lg text-[#F4F1EA] my-0.5">${p.isUnknown ? '—' : p.ganZhi}</div>
+                <div class="text-[9px] text-[#9AA3B5] truncate">${isDay ? 'Spouse' : p.stemElement}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const barColors: Record<ElementName, string> = {
+        Wood: 'var(--kc-el-wood, #4FA892)',
+        Fire: 'var(--kc-el-fire, #D4AF6A)',
+        Earth: 'var(--kc-el-earth, #B8894A)',
+        Metal: 'var(--kc-el-metal, #A8B2C4)',
+        Water: 'var(--kc-el-water, #5C88B5)',
+      };
+      const appEls = document.getElementById('app-elements');
+      if (appEls) {
+        appEls.innerHTML = (['Wood', 'Fire', 'Earth', 'Metal', 'Water'] as ElementName[])
+          .map((el) => {
+            const v = syn.combinedElements[el];
+            return `
+              <div class="flex items-center gap-2.5 text-xs">
+                <span class="w-11 text-[#9AA3B5]">${el}</span>
+                <div class="flex-1 h-1.5 rounded-full bg-[#1C2333] overflow-hidden">
+                  <div class="h-full rounded-full" style="width:${v}%; background:${barColors[el]};"></div>
+                </div>
+                <span class="w-8 text-right font-mono-tech text-[10px] text-[#D6D2C7]">${v}%</span>
+              </div>`;
+          })
+          .join('');
+      }
+
+      // Blueprint & Coach dynamic code
+      const bpCode = document.getElementById('bp-code');
+      if (bpCode) bpCode.textContent = `Report #${syn.reportCode}`;
+      const coachMsg = document.getElementById('coach-personal-msg');
+      if (coachMsg) {
+        coachMsg.innerHTML = `Hi ${syn.personA.input.name} — I reviewed your Report <strong class="text-[#D4AF6A]">#${syn.reportCode}</strong>. Your ${syn.personA.dayMaster.en} chart approaches <strong class="text-[#F4F1EA]">${syn.turningPointWindow.windowLabel}</strong> (${syn.turningPointWindow.trigger}). Listen to this quick strategy note before making your next move:`;
+      }
+
+      // Saved profiles chips
+      const profBar = document.getElementById('saved-profiles-bar');
+      if (profBar) {
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_PROFILES) || '[]');
+          profBar.innerHTML = list
+            .map(
+              (item: any, idx: number) => `
+              <button type="button" data-prof-idx="${idx}" class="prof-chip shrink-0 cursor-pointer rounded-full border border-[#242B3A] bg-[#131823] px-3 py-1 text-[11px] text-[#D6D2C7] hover:border-[#D4AF6A]">
+                ${item.label} · ${item.score}%
+              </button>`
+            )
+            .join('');
+          profBar.querySelectorAll('.prof-chip').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.getAttribute('data-prof-idx'));
+              if (list[i]) {
+                activeState = { personA: list[i].personA, personB: list[i].personB };
+                renderApp();
+              }
+            });
+          });
+        } catch {}
+      }
+    }
+
+    document.querySelectorAll('.app-tab').forEach((btn) => {
+      btn.addEventListener('click', () => setTab(btn.getAttribute('data-tab') || 'today'));
+    });
+    document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => setTab(btn.getAttribute('data-jump-tab') || 'coach'));
+    });
+
+    const playBtn = document.getElementById('btn-play-voice');
+    const voiceStatus = document.getElementById('voice-status');
+    let playing = false;
+    playBtn?.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? '❚❚' : '▶';
+      if (voiceStatus) voiceStatus.textContent = playing ? '0:12 / 0:45' : '0:45';
+    });
+
+    renderApp();
+  </script>
+</BaseLayout>
